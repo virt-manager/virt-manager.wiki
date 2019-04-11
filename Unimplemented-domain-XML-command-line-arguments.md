@@ -80,7 +80,41 @@
   * `--blkiotune device[0-9]*.write_iops_sec`: `<device><write_iops_sec>X`
 
 * `--cpu`: ([libvirt cpu docs](https://libvirt.org/formatdomain.html#elementsCPU))
-  * XXX
+  * `--cpu check`: `<cpu check=X>`
+  * `--cpu model.fallback`: `<model fallback=X/>`
+  * `--cpu model.vendor_id`: `<model vendor_id=X/>`
+  * `--cpu topology.sockets`: `<topology sockets=X/>`
+  * `--cpu topology.cores`: `<topology cores=X/>`
+  * `--cpu topology.threads`: `<topology threads=X/>`
+  * `--cpu cell[0-9]*.memAccess`: <cell memAccess=X>`
+  * `--cpu cell[0-9]*.discard`: <cell discard=X>`
+
+* `--features`: ([libvirt features docs](https://libvirt.org/formatdomain.html#elementsFeatures))
+  * `--features hyperv.vpindex=on|off`: `<hyperv><vpindex state=on|off/>`
+  * `--features hyperv.runtime=on|off`: `<hyperv><vpindex runtime=on|off/>`
+  * `--features hyperv.vendor_id=on|off`: `<hyperv><vendor_id state=on|off/>`
+  * `--features hyperv.vendor_id.value=X`: `<hyperv><vendor_id value=X/>`
+  * `--features hyperv.frequencies=on|off`: `<hyperv><frequencies runtime=on|off/>`
+  * `--features hyperv.reenlightenment=on|off`: `<hyperv><reenlightenment state=on|off/>`
+  * `--features hyperv.tlbflush=on|off`: `<hyperv><tlbflush state=on|off/>`
+  * `--features hyperv.ipi=on|off`: `<hyperv><ipi runtime=on|off/>`
+  * `--features hyperv.evmcs=on|off`: `<hyperv><evmcs state=on|off/>`
+  * `--features msrs.unknown=X`: `<msrs unknown=X/>`
+  * `--features ioapic.driver=X`: `<ioapic driver=X/>`
+  * `--features htm=X`: `<htm state=X/>`
+  * `--features hpt.resizing=X`: `<hpt resizing=X/>`
+  * `--features hpt.maxpagesize=X`: `<hpt><maxpaesize>X`
+  * `--features hpt.maxpagesize.unit=X`: `<hpt><maxpagesize unix=X>`
+  * `--features smm.tseg=X`: `<smm><tseg>X`
+  * `--features smm.tseg.unit=X`: `<smm><tseg unit=X>`
+  * `--features nested-hv=X`: `<nested-hv state=X/>`
+
+* `--clock`: ([libvirt clock docs](https://libvirt.org/formatdomain.html#elementsTime))
+  * `--clock timezone=X`: `<clock timezone=X>`
+  * `--clock adjustment=X`: `<clock adjustment=X>`
+  * `--clock basis=X`: `<clock basis=X>`
+  * Fine grained time config
+
 
 ### New command line options
 * `--iothreads`: ([libvirt iothread docs](https://libvirt.org/formatdomain.html#elementsIOThreadsAllocation))
@@ -102,3 +136,5 @@
 
 ### Command line options that are up to date
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
+  * `--resource`: ([libvirt resource docs](https://libvirt.org/formatdomain.html#resPartition))
+  * `--pm`: ([libvirt powermanagement docs](https://libvirt.org/formatdomain.html#elementsPowerManagement))
