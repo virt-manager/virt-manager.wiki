@@ -113,7 +113,74 @@
   * `--clock timezone=X`: `<clock timezone=X>`
   * `--clock adjustment=X`: `<clock adjustment=X>`
   * `--clock basis=X`: `<clock basis=X>`
-  * Fine grained time config
+  * Fine grained timer config
+
+* `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
+  * `--disk rawio=on|off`: `<disk rawio=>`
+  * `--disk source.tls=on|off`: `<source tls=yes|no>`
+  * `--disk source.mode=X`: `<source mode=X>`
+  * `--disk source.host[0-9]*.
+  * `--disk source.snapshot.name=X`: `<source><snapshot name=X/>`
+  * `--disk source.config.file=X`: `<source><config file=X/>`
+  * `--disk auth.username=X`: `<disk><auth username=X>`
+  * `--disk source.auth.secret.type=X`: `<disk><source><auth><secret type=X>`
+  * `--disk source.auth.secret.usage=X`: `<disk><source><auth><secret usage=X>`
+  * `--disk source.auth.secret.uuid=X`: `<disk><source><auth><secret uuid=X>`
+  * `--disk source.encryption.format=X`: `<disk><source><encryption format=X>`
+  * `--disk source.encryption.secret.type=X`: `<disk><source><encryption><secret type=X>`
+  * `--disk source.encryption.secret.usage=X`: `<disk><source><encryption><secret usage=X>`
+  * `--disk source.encryption.secret.uuid=X`: `<disk><source><encryption><secret uuid=X>`
+  * `--disk source.encryption.cipher.name=X`: `<disk><source><encryption><cipher name=X>`
+  * `--disk source.encryption.cipher.size=X`: `<disk><source><encryption><cipher size=X>`
+  * `--disk source.encryption.cipher.mode=X`: `<disk><source><encryption><cipher mode=X>`
+  * `--disk source.encryption.cipher.hash=X`: `<disk><source><encryption><cipher hash=X>`
+  * `--disk source.encryption.ivgen.name=X`: `<disk><source><encryption><ivgen name=X>`
+  * `--disk source.encryption.ivgen.hash=X`: `<disk><source><encryption><ivgen hash=X>`
+  * `--disk source.initiator.ign.name=X`: `<disk><source><initiator><iqn name=X>`
+  * `--disk target.tray=`: `<disk><target tray=>`
+  * `--disk iotune.total_bytes_sec=X`: `<disk><iotune><total_bytes_sec>X`
+  * `--disk iotune.read_bytes_sec=X`: `<disk><iotune><read_bytes_sec>X`
+  * `--disk iotune.write_bytes_sec=X`: `<disk><iotune><write_bytes_sec>X`
+  * `--disk iotune.total_iops_sec=X`: `<disk><iotune><total_iops_sec>X`
+  * `--disk iotune.read_iops_sec=X`: `<disk><iotune><read_iops_sec>X`
+  * `--disk iotune.write_iops_sec=X`: `<disk><iotune><write_iops_sec>X`
+  * `--disk iotune.total_bytes_sec_max=X`: `<disk><iotune><total_bytes_sec_max>X`
+  * `--disk iotune.read_bytes_sec_max=X`: `<disk><iotune><read_bytes_sec_max>X`
+  * `--disk iotune.write_bytes_sec_max=X`: `<disk><iotune><write_bytes_sec_max>X`
+  * `--disk iotune.total_iops_sec_max=X`: `<disk><iotune><total_iops_sec_max>X`
+  * `--disk iotune.read_iops_sec_max=X`: `<disk><iotune><read_iops_sec_max>X`
+  * `--disk iotune.write_iops_sec_max=X`: `<disk><iotune><write_iops_sec_max>X`
+  * `--disk iotune.size_iops_sec=X`: `<disk><iotune><size_iops_sec>X`
+  * `--disk iotune.group_name=X`: `<disk><iotune><group_name>X`
+  * `--disk iotune.total_bytes_sec_max_length=X`: `<disk><iotune><total_bytes_sec_max_length>X`
+  * `--disk iotune.read_bytes_sec_max_length=X`: `<disk><iotune><read_bytes_sec_max_length>X`
+  * `--disk iotune.write_bytes_sec_max=X`: `<disk><iotune><write_bytes_sec_max>X`
+  * `--disk iotune.total_iops_sec_max_length=X`: `<disk><iotune><total_iops_sec_max_length>X`
+  * `--disk iotune.read_iops_sec_max_length=X`: `<disk><iotune><read_iops_sec_max_length>X`
+  * `--disk iotune.write_iops_sec_max=X`: `<disk><iotune><write_iops_sec_max>X`
+  * `--disk driver.rerror_policy=X`: `<disk><driver rerror_policy=X>`
+  * `--disk driver.ioeventfd=X`: `<disk><driver ioeventfd=X>`
+  * `--disk driver.event_idx=X`: `<disk><driver event_idx=X>`
+  * `--disk driver.iothread=X`: `<disk><driver iothread=X>`
+  * `--disk driver.queues=X`: `<disk><driver queues=X>`
+  * `--disk driver.iommu=on|off`: `<disk><driver iommu=on|off>`
+  * `--disk driver.ats=on|off`: `<disk><driver ats=on|off>`
+  * `--disk backenddomain.name=X`: `<disk><backenddomain name=X/>`
+  * `--disk boot.loadparm=X`: `<disk><boot loadparm=X/>`
+  * `--disk wwn=X`: `<disk><wwn>X`
+  * `--disk product=X`: `<disk><product>X`
+  * `--disk vendor=X`: `<disk><vendor>X`
+
+* `--filesystem`: ([libvirt filesystem docs](https://libvirt.org/formatdomain.html#elementsFilesystems))
+  * `--filesystem driver.iommu=on|off`: `<filesystem><driver iommu=on|off>`
+  * `--filesystem driver.ats=on|off`: `<filesystem><driver ats=on|off>`
+  * `--filesystem driver.name=X`: `<filesystem><driver name=X>`
+  * `--filesystem driver.type=X`: `<filesystem><driver type=X>`
+  * `--filesystem driver.wrpolicy=X`: `<filesystem><driver wrpolicy=X>`
+  * `--filesystem readonly=on|off`: `<filesystem><readonly/>`
+  * `--filesystem source.usage=X`: `<filesystem><source usage=X>`
+  * `--filesystem space_soft_limit=X`: <filesystem><space_soft_limit>X`
+  * `--filesystem space_hard_limit=X`: <filesystem><space_hard_limit>X`
 
 
 ### New command line options
@@ -133,8 +200,20 @@
   * `--memorybacking access.mode=`: `<access mode=X>`
   * `--memorybacking allocation.mode=`: `<allocation mode=X>`
 
+* `--keywrap`: ([libvirt keywrap docs](https://libvirt.org/formatdomain.html#keywrap)]
+  * `--keywrap cipher[0-9]*.name=`: `<keywrap><cipher name=X/>`
+  * `--keywrap cipher[0-9]*.state=on|off`: `<keywrap><cipher state=X/>`
+
+* `--launchsecurity`: ([libvirt launchSecurity docs](https://libvirt.org/formatdomain.html#sev))
+  * `--launchsecurity type=`: `<launchSecurity type=X>`
+  * `--launchsecurity policy=`: `<launchSecurity><policy>X`
+  * `--launchsecurity cbitpos=`: `<launchSecurity><cbitpos>X`
+  * `--launchsecurity reducedPhysBits=`: `<launchSecurity><reducedPhysBits>X`
+  * `--launchsecurity dhCert=`: `<launchSecurity><dhCert>X`
+  * `--launchsecurity session=`: `<launchSecurity><session>X`
 
 ### Command line options that are up to date
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
   * `--resource`: ([libvirt resource docs](https://libvirt.org/formatdomain.html#resPartition))
   * `--pm`: ([libvirt powermanagement docs](https://libvirt.org/formatdomain.html#elementsPowerManagement))
+  * `--security`: ([libvirt seclabel docs](https://libvirt.org/formatdomain.html#seclabel))
