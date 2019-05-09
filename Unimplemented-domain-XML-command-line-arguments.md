@@ -115,6 +115,18 @@
   * `--clock basis=X`: `<clock basis=X>`
   * Fine grained timer config
 
+* shared device options:
+  *  device virtio options ([libvirt virtio options docs](https://libvirt.org/formatdomain.html#elementsVirtio))
+    * `driver.iommu=on|off`: `<driver iommu=on|off>`
+    * `driver.ats=on|off`: `<driver ats=on|off>`
+  * device boot options
+    * `boot.loadparm=`: `<boot loadparm=X/>` (<disk> and <interface> only)
+  * device alias options
+    * `alias.name=`: `<alias name=X/>`
+  * device address options ([libvirt address docs](https://libvirt.org/formatdomain.html#elementsAddress))
+    * `address.zpic.uid=`: `<address><zpci uid=x/>`
+    * `address.zpic.fid=`: `<address><zpci fid=x/>`
+
 * `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
   * `--disk rawio=on|off`: `<disk rawio=>`
   * `--disk source.tls=on|off`: `<source tls=yes|no>`
@@ -163,10 +175,7 @@
   * `--disk driver.event_idx=X`: `<disk><driver event_idx=X>`
   * `--disk driver.iothread=X`: `<disk><driver iothread=X>`
   * `--disk driver.queues=X`: `<disk><driver queues=X>`
-  * `--disk driver.iommu=on|off`: `<disk><driver iommu=on|off>`
-  * `--disk driver.ats=on|off`: `<disk><driver ats=on|off>`
   * `--disk backenddomain.name=X`: `<disk><backenddomain name=X/>`
-  * `--disk boot.loadparm=X`: `<disk><boot loadparm=X/>`
   * `--disk wwn=X`: `<disk><wwn>X`
   * `--disk product=X`: `<disk><product>X`
   * `--disk vendor=X`: `<disk><vendor>X`
@@ -181,6 +190,73 @@
   * `--filesystem source.usage=X`: `<filesystem><source usage=X>`
   * `--filesystem space_soft_limit=X`: <filesystem><space_soft_limit>X`
   * `--filesystem space_hard_limit=X`: <filesystem><space_hard_limit>X`
+
+* `--controller`: ([libvirt controller docs](https://libvirt.org/formatdomain.html#elementsControllers))
+  * `--controller master.startport=X`: `<controller><master startport=X/>`
+  * `--controller ports=`: `<controller ports=X/>`
+  * `--controller vectors=`: `<controller vectors=X/>`
+  * `--controller driver.cmd_per_lun=`: `<controller><driver cmd_per_lun=X/>`
+  * `--controller driver.iothread=`: `<controller><driver iothread=X/>`
+  * `--controller driver.ioeventfd=`: `<controller><driver ioeventfd=X/>`
+  * `--controller driver.max_sectors=`: `<controller><driver max_sectors=X/>`
+  * `--controller model.name=`: `<controller><model name=X/>`
+  * `--controller target.busNr=`: `<controller><target busNr=X/>`
+  * `--controller target.chassis=`: `<controller><target chassis=X/>`
+  * `--controller target.chassisNr=`: `<controller><target chassisNr=X/>`
+  * `--controller target.index=`: `<controller><target index=X/>`
+  * `--controller target.node=`: `<controller><target node=X/>`
+  * `--controller target.port=`: `<controller><target port=X/>`
+
+* `--hostdev`: ([libvirt hostdev docs](https://libvirt.org/formatdomain.html#elementsHostDev))
+  * `--hostdev display=`: `<hostdev display=X>`
+  * `--hostdev managed=`: `<hostdev managed=X>`
+  * `--hostdev mode=`: `<hostdev mode=X>`
+  * `--hostdev model=`: `<hostdev model=X>`
+  * `--hostdev rawio=on|off`: `<hostdev rawio=X>`
+  * `--hostdev readonly=on|off`: `<hostdev><readonly/>`
+  * `--hostdev sgio=on|off`: `<hostdev sgio=X>`
+  * `--hostdev shareable=on|off`: `<hostdev><shareable/>`
+  * `--hostdev rom.file=`: `<hostdev><rom file=X/>`
+  * `--hostdev rom.enabled=on|off`: `<hostdev><rom enabled=X/>`
+  * `--hostdev source.block=X`: `<hostdev><source><block>X`
+  * `--hostdev source.char=X`: `<hostdev><source><char>X`
+  * `--hostdev source.interface=X`: `<hostdev><source><interface>X`
+  * `--hostdev source.name=X`: `<hostdev><source name=X/>`
+  * `--hostdev source.protocol=X`: `<hostdev><source protocol=X/>`
+  * `--hostdev source.startupPolicy=X`: `<hostdev><source startupPolicy=X/>`
+  * `--hostdev source.wwpn=X`: `<hostdev><source wwpn=X/>`
+  * `--hostdev source.adapter.name=X`: `<hostdev><source><adapter name=X/>`
+  * `--hostdev source.address.bus=X`: `<hostdev><source><address bus=X/>`
+  * `--hostdev source.address.device=X`: `<hostdev><source><address device=X/>`
+  * `--hostdev source.address.domain=X`: `<hostdev><source><address domain=X/>`
+  * `--hostdev source.address.function=X`: `<hostdev><source><address function=X/>`
+  * `--hostdev source.address.slot=X`: `<hostdev><source><address slot=X/>`
+  * `--hostdev source.address.target=X`: `<hostdev><source><address target=X/>`
+  * `--hostdev source.address.unit=X`: `<hostdev><source><address unit=X/>`
+  * `--hostdev source.address.uuid=X`: `<hostdev><source><address uuid=X/>`
+  * `--hostdev source.host.name=X`: `<hostdev><source><host name=X/>`
+  * `--hostdev source.host.port=X`: `<hostdev><source><host port=X/>`
+  * `--hostdev source.ip[0-9]*.address=X`: <hostdev><source><ip address=X/>`
+  * `--hostdev source.ip[0-9]*.family=X`: <hostdev><source><ip family=X/>`
+  * `--hostdev source.ip[0-9]*.peer=X`: <hostdev><source><ip peer=X/>`
+  * `--hostdev source.ip[0-9]*.prefix=X`: <hostdev><source><ip prefix=X/>`
+  * `--hostdev source.route[0-9]*.address=X`: <hostdev><source><route address=X/>`
+  * `--hostdev source.route[0-9]*.family=X`: <hostdev><source><route family=X/>`
+  * `--hostdev source.route[0-9]*.gateway=X`: <hostdev><source><route gateway=X/>`
+  * `--hostdev source.route[0-9]*.netmask=X`: <hostdev><source><route netmask=X/>`
+  * `--hostdev source.route[0-9]*.prefix=X`: <hostdev><source><route prefix=X/>`
+  * `--hostdev source.product.id=X`: `<hostdev><source><product id=X/>`
+  * `--hostdev source.vendor.id=X`: `<hostdev><source><vendor id=X/>`
+
+* `--redirdev`: ([libvirt redirdev docs](https://libvirt.org/formatdomain.html#elementsRedir))
+  * XXX
+
+* `--smartcard`: ([libvirt smartcard docs](https://libvirt.org/formatdomain.html#elementsSmartcard))
+  * XXX
+
+* `--interface`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
+  * `--interface rom.enabled=on|off`: `<interface><rom enabled=X/>`
+
 
 
 ### New command line options
@@ -211,6 +287,19 @@
   * `--launchsecurity reducedPhysBits=`: `<launchSecurity><reducedPhysBits>X`
   * `--launchsecurity dhCert=`: `<launchSecurity><dhCert>X`
   * `--launchsecurity session=`: `<launchSecurity><session>X`
+
+* `--lease`: ([libvirt lease docs](https://libvirt.org/formatdomain.html#elementsLease)]
+  * `--lease lockspace=`: `<lease><lockspace>X`
+  * `--lease key=`: `<lease><key>X`
+  * `--lease target.path=`: `<lease><target path=X/>`
+  * `--lease target.offset=`: `<lease><target offset=X/>`
+
+* `--redirfilter`: ([libvirt redirfilter docs](https://libvirt.org/formatdomain.html#elementsRedir)]
+  * `--redirfilter usbdev[0-9]*.allow=yes|no`: `<redirfilter><usbdev allow=X/>`
+  * `--redirfilter usbdev[0-9]*.class=`: `<redirfilter><usbdev class=X/>`
+  * `--redirfilter usbdev[0-9]*.product=`: `<redirfilter><usbdev product=X/>`
+  * `--redirfilter usbdev[0-9]*.vendor=`: `<redirfilter><usbdev vendor=X/>`
+  * `--redirfilter usbdev[0-9]*.version=`: `<redirfilter><usbdev version=X/>`
 
 ### Command line options that are up to date
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
