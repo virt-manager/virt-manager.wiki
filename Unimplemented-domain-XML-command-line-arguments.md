@@ -248,15 +248,66 @@
   * `--hostdev source.product.id=X`: `<hostdev><source><product id=X/>`
   * `--hostdev source.vendor.id=X`: `<hostdev><source><vendor id=X/>`
 
+* char source options (----channel, --serial, --parallel, --console, --rng, --redirdev): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
+  * `log.append=yes|no`: `<log append=X/>`
+  * `log.file=X`: `<log file=X/>`
+  * `protocol.type=X`: `<protocol type=X/>`
+  * `source[0-9]*.append=on|off`: `<source append=X/>`
+  * `source[0-9]*.channel=X`: `<source channel=X/>`
+  * `source[0-9]*.host=X`: `<source host=X/>`
+  * `source[0-9]*.master=X`: `<source master=X/>`
+  * `source[0-9]*.mode=X`: `<source mode=X/>`
+  * `source[0-9]*.path=X`: `<source path=X/>`
+  * `source[0-9]*.service=X`: `<source service=X/>`
+  * `source[0-9]*.slave=X`: `<source slave=X/>`
+  * `source[0-9]*.tls=yes|no`: `<source tls=X/>`
+  * `source[0-9]*.reconnect.enabled=yes|no`: `<source><reconnect enabled=X/>`
+  * `source[0-9]*.reconnect.timeout=X`: `<source><reconnect timeout=X/>`
+  * `source[0-9]*.seclabel.*`: `<source><seclabel>` config
+
 * `--redirdev`: ([libvirt redirdev docs](https://libvirt.org/formatdomain.html#elementsRedir))
-  * XXX
+  * char source properties listed above
 
 * `--smartcard`: ([libvirt smartcard docs](https://libvirt.org/formatdomain.html#elementsSmartcard))
-  * XXX
+  * char source propeties listed above
+  * `--smartcard certificate[0-9]*=`: `<smartcard><certificate>X`
+  * `--smartcard database=`: `<smartcard><database>X`
 
 * `--interface`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
   * `--interface rom.enabled=on|off`: `<interface><rom enabled=X/>`
+  * XXX
 
+* `--input`: ([libvirt input docs](https://libvirt.org/formatdomain.html#elementsInput))
+  * `--input model=X`: `<input model=X/>`
+  * `--input source.evdev=X`: `<input><source evdev=X/>`
+
+* `--graphics`: ([libvirt graphics docs](https://libvirt.org/formatdomain.html#elementsGraphics))
+  * XXX
+
+* `--video`: ([libvirt video docs](https://libvirt.org/formatdomain.html#elementsVideo))
+  * XXX
+
+* char devices: `--serial`, `--parallel`, `--console`, `--channel`: ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole))
+  * char source options listed above
+  * XXX
+
+* `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
+  * XXX
+
+* `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
+  * char source options above
+  * XXX
+
+* `--tpm`: ([libvirt tpm docs](https://libvirt.org/formatdomain.html#elementsTpm))
+  * XXX
+
+* `--nvram`: ([libvirt nvram docs](https://libvirt.org/formatdomain.html#elementsNVRAM))
+  * XXX is it output only?
+
+* XXX https://libvirt.org/formatdomain.html#elementsPanic
+* XXX https://libvirt.org/formatdomain.html#elementsShmem
+* XXX https://libvirt.org/formatdomain.html#elementsMemory
+* XXX https://libvirt.org/formatdomain.html#elementsIommu
 
 
 ### New command line options
@@ -301,8 +352,14 @@
   * `--redirfilter usbdev[0-9]*.vendor=`: `<redirfilter><usbdev vendor=X/>`
   * `--redirfilter usbdev[0-9]*.version=`: `<redirfilter><usbdev version=X/>`
 
+* `--hub` : ([libvirt hub docs](https://libvirt.org/formatdomain.html#elementsHub)]
+  * `--hub type=X`: `<hub type=X/>`
+  * common device options
+
 ### Command line options that are up to date
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
   * `--resource`: ([libvirt resource docs](https://libvirt.org/formatdomain.html#resPartition))
   * `--pm`: ([libvirt powermanagement docs](https://libvirt.org/formatdomain.html#elementsPowerManagement))
   * `--security`: ([libvirt seclabel docs](https://libvirt.org/formatdomain.html#seclabel))
+  * `--sound`: ([libvirt sound docs](https://libvirt.org/formatdomain.html#elementsSound))
+  * `--watchdog`: ([libvirt watchdog docs])(https://libvirt.org/formatdomain.html#elementsWatchdog))
