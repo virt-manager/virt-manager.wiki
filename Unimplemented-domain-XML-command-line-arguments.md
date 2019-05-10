@@ -358,7 +358,8 @@
 
 * char devices: `--serial`, `--parallel`, `--console`, `--channel`: ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole))
   * char source options listed above
-  * XXX
+  * `target.port`: `<target port=X>`
+  * `target.model.name`: `<target><model name=X/>`
 
 * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
   * `--memballoon autodeflate=on|off`: `<memballoon autodeflate=X/>`
