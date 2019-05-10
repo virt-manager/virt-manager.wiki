@@ -285,29 +285,32 @@
   * XXX
 
 * `--video`: ([libvirt video docs](https://libvirt.org/formatdomain.html#elementsVideo))
-  * XXX
+  * `--video driver.vgaconf=X`: `<video><driver vgaconf=X/>`
+  * `--video model.acceleration.accel2d=on|off`: `<video><model><acceleration accel2d=X/>`
+  * `--video model.primary=on|off`: `<video><model primary=X/>`
+  * virtio device options
 
 * char devices: `--serial`, `--parallel`, `--console`, `--channel`: ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole))
   * char source options listed above
   * XXX
 
 * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
-  * XXX
+  * `--memballoon autodeflate=on|off`: `<memballoon autodeflate=X/>`
+  * `--memballoon stats.period=X`: `<memballoon><stats period=X/>`
+  * virtio device options
 
 * `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
   * char source options above
-  * XXX
+  * virtio device options
 
-* `--tpm`: ([libvirt tpm docs](https://libvirt.org/formatdomain.html#elementsTpm))
-  * XXX
+* `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
+  * `--memdev discard=on|off`: `<memory discard=X>`
+  * `--memdev source.alignsize=X`: `<memory><source><alignsize>X`
+  * `--memdev source.pmem=on|off`: `<memory><source><pmem/>`
+  * `--memdev target.readonly=on|off`: `<memory><target><readonly/>`
 
-* `--nvram`: ([libvirt nvram docs](https://libvirt.org/formatdomain.html#elementsNVRAM))
-  * XXX is it output only?
-
-* XXX https://libvirt.org/formatdomain.html#elementsPanic
-* XXX https://libvirt.org/formatdomain.html#elementsShmem
-* XXX https://libvirt.org/formatdomain.html#elementsMemory
-* XXX https://libvirt.org/formatdomain.html#elementsIommu
+* `--vsock`: ([libvirt vsock docs](https://libvirt.org/formatdomain.html#vsock)
+  * `--vsock cid.address=`: `<vsock><cid address=X/>`
 
 
 ### New command line options
@@ -356,6 +359,24 @@
   * `--hub type=X`: `<hub type=X/>`
   * common device options
 
+* `--nvram`: ([libvirt nvram docs](https://libvirt.org/formatdomain.html#elementsNVRAM))
+  * device address options
+
+* `--iommu`: ([libvirt iommu docs](https://libvirt.org/formatdomain.html#elementsIommu))
+  * `--iommu model=`: `<iommu model=X/>`
+  * `--iommu driver.intremap=on|off`: `<iommu><driver intremap=X/>`
+  * `--iommu driver.caching_mode=on|off`: `<iommu><driver caching_mode=X/>`
+  * `--iommu driver.eim=on|off`: `<iommu><driver eim=X/>`
+  * `--iommu driver.iotlb=on|off`: `<iommu><driver iotlb=X/>`
+
+* `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
+  * `--shmem name`: `<shmem name=X>`
+  * `--shmem size`: `<shmem><size>X`
+  * `--shmem model.type`: `<shmem><model type=X>`
+  * `--shmem msi.ioeventfd=on|off`: `<shmem><msi ioeventfd=X/>`
+  * `--shmem msi.vectors`: `<shmem><msi vectors=X/>`
+  * `--shmem server.path`: `<shmem><server path=X/>`
+
 ### Command line options that are up to date
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
   * `--resource`: ([libvirt resource docs](https://libvirt.org/formatdomain.html#resPartition))
@@ -363,3 +384,5 @@
   * `--security`: ([libvirt seclabel docs](https://libvirt.org/formatdomain.html#seclabel))
   * `--sound`: ([libvirt sound docs](https://libvirt.org/formatdomain.html#elementsSound))
   * `--watchdog`: ([libvirt watchdog docs])(https://libvirt.org/formatdomain.html#elementsWatchdog))
+  * `--panic`: ([libvirt panic docs](https://libvirt.org/formatdomain.html#elementsPanic))
+  * `--tpm`: ([libvirt tpm docs](https://libvirt.org/formatdomain.html#elementsTpm))
