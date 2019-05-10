@@ -1,4 +1,4 @@
-**This list is a work in progress and not yet complete**
+### Last synced with libvirt release: **5.3.0**
 
 ### Extensions to existing command line options
 
@@ -49,6 +49,10 @@
   * `--cputune vcpusched[0-9]*.priority`: `<vcpusched priority=X/>`
   * `--cputune iothreadsched[0-9]*.iothreads`: `<iothreadsched iothreads=X/>`
   * `--cputune iothreadsched[0-9]*.scheduler`: `<iothreadsched scheduler=X/>`
+  * `--cputune iothreadsched[0-9]*.priority`: `<iothreadsched scheduler=X/>`
+  * `--cputune emulatorsched.iothreads`: `<emulatorsched iothreads=X/>`
+  * `--cputune emulatorsched.scheduler`: `<emulatorsched scheduler=X/>`
+  * `--cputune emulatorsched.priority`: `<emulatorsched priority=X/>`
   * `--cputune cachetune[0-9]*.vcpus`: `<cachetune vcpus=X>`
   * `--cputune cachetune[0-9]*.cache[0-9]*.id`: `<cachetune><cache id=X/>`
   * `--cputune cachetune[0-9]*.cache[0-9]*.level`: `<cachetune><cache leve=X/>`
@@ -128,6 +132,7 @@
     * `address.zpic.fid=`: `<address><zpci fid=x/>`
 
 * `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
+  * `--disk model=X`: `<disk model=X>`
   * `--disk rawio=on|off`: `<disk rawio=>`
   * `--disk source.tls=on|off`: `<source tls=yes|no>`
   * `--disk source.mode=X`: `<source mode=X>`
@@ -190,6 +195,7 @@
   * `--filesystem source.usage=X`: `<filesystem><source usage=X>`
   * `--filesystem space_soft_limit=X`: `<filesystem><space_soft_limit>X`
   * `--filesystem space_hard_limit=X`: `<filesystem><space_hard_limit>X`
+  * `--filesystem model=X`: `<filesystem model=X>`
 
 * `--controller`: ([libvirt controller docs](https://libvirt.org/formatdomain.html#elementsControllers))
   * `--controller master.startport=X`: `<controller><master startport=X/>`
