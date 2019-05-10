@@ -188,8 +188,8 @@
   * `--filesystem driver.wrpolicy=X`: `<filesystem><driver wrpolicy=X>`
   * `--filesystem readonly=on|off`: `<filesystem><readonly/>`
   * `--filesystem source.usage=X`: `<filesystem><source usage=X>`
-  * `--filesystem space_soft_limit=X`: <filesystem><space_soft_limit>X`
-  * `--filesystem space_hard_limit=X`: <filesystem><space_hard_limit>X`
+  * `--filesystem space_soft_limit=X`: `<filesystem><space_soft_limit>X`
+  * `--filesystem space_hard_limit=X`: `<filesystem><space_hard_limit>X`
 
 * `--controller`: ([libvirt controller docs](https://libvirt.org/formatdomain.html#elementsControllers))
   * `--controller master.startport=X`: `<controller><master startport=X/>`
@@ -206,6 +206,18 @@
   * `--controller target.index=`: `<controller><target index=X/>`
   * `--controller target.node=`: `<controller><target node=X/>`
   * `--controller target.port=`: `<controller><target port=X/>`
+
+
+* ip/route configuration: ([libvirt ip configuration docs](https://libvirt.org/formatdomain.html#ipconfig))
+  * `ip[0-9]*.address=X`: `<ip address=X/>`
+  * `ip[0-9]*.family=X`: `<ip family=X/>`
+  * `ip[0-9]*.peer=X`: `<ip peer=X/>`
+  * `ip[0-9]*.prefix=X`: `<ip prefix=X/>`
+  * `route[0-9]*.address=X`: `<route address=X/>`
+  * `route[0-9]*.family=X`: `<route family=X/>`
+  * `route[0-9]*.gateway=X`: `<route gateway=X/>`
+  * `route[0-9]*.netmask=X`: `<route netmask=X/>`
+  * `route[0-9]*.prefix=X`: `<route prefix=X/>`
 
 * `--hostdev`: ([libvirt hostdev docs](https://libvirt.org/formatdomain.html#elementsHostDev))
   * `--hostdev display=`: `<hostdev display=X>`
@@ -236,17 +248,9 @@
   * `--hostdev source.address.uuid=X`: `<hostdev><source><address uuid=X/>`
   * `--hostdev source.host.name=X`: `<hostdev><source><host name=X/>`
   * `--hostdev source.host.port=X`: `<hostdev><source><host port=X/>`
-  * `--hostdev source.ip[0-9]*.address=X`: <hostdev><source><ip address=X/>`
-  * `--hostdev source.ip[0-9]*.family=X`: <hostdev><source><ip family=X/>`
-  * `--hostdev source.ip[0-9]*.peer=X`: <hostdev><source><ip peer=X/>`
-  * `--hostdev source.ip[0-9]*.prefix=X`: <hostdev><source><ip prefix=X/>`
-  * `--hostdev source.route[0-9]*.address=X`: <hostdev><source><route address=X/>`
-  * `--hostdev source.route[0-9]*.family=X`: <hostdev><source><route family=X/>`
-  * `--hostdev source.route[0-9]*.gateway=X`: <hostdev><source><route gateway=X/>`
-  * `--hostdev source.route[0-9]*.netmask=X`: <hostdev><source><route netmask=X/>`
-  * `--hostdev source.route[0-9]*.prefix=X`: <hostdev><source><route prefix=X/>`
   * `--hostdev source.product.id=X`: `<hostdev><source><product id=X/>`
   * `--hostdev source.vendor.id=X`: `<hostdev><source><vendor id=X/>`
+  * ip configuration options. for both <hostdev> and <hostdev><source> possibly
 
 * char source options (----channel, --serial, --parallel, --console, --rng, --redirdev): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
   * `log.append=yes|no`: `<log append=X/>`
@@ -274,15 +278,77 @@
   * `--smartcard database=`: `<smartcard><database>X`
 
 * `--interface`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
+  * all hostdev subsys properties: managed, sgio, rawio, etc.
+  * ip configuration options. for both <interface> and <interface><source> possibly
+  * `--interface backend.tap=`: `<interface><backend tap=X/>`
+  * `--interface backend.vhost=`: `<interface><backend vhost=X/>`
+  * `--interface backenddomain.name=`: `<interface><backenddomain name=X/>`
+  * `--interface bandwidth.inbound.average=X`: `<interface><bandwidth><inbound average=X/>`
+  * `--interface bandwidth.inbound.peak=X`: `<interface><bandwidth><inbound peak=X/>`
+  * `--interface bandwidth.inbound.burst=X`: `<interface><bandwidth><inbound burst=X/>`
+  * `--interface bandwidth.inbound.floor=X`: `<interface><bandwidth><inbound floor=X/>`
+  * `--interface bandwidth.outbound.average=X`: `<interface><bandwidth><outbound average=X/>`
+  * `--interface bandwidth.outbound.peak=X`: `<interface><bandwidth><outbound peak=X/>`
+  * `--interface bandwidth.outbound.burst=X`: `<interface><bandwidth><outbound burst=X/>`
+  * `--interface coalesce.rx.frames.max=`: `<coalesce><rx><frames max=X/>`
+  * `--interface driver.event_idx=X`: `<interface><driver event_idx=X/>`
+  * `--interface driver.ioeventfd=X`: `<interface><driver ioeventfd=X/>`
+  * `--interface driver.name=X`: `<interface><driver name=X/>`
+  * `--interface driver.queues=X`: `<interface><driver queues=X/>`
+  * `--interface driver.rxmode=X`: `<interface><driver rxmode=X/>`
+  * `--interface driver.rx_queue_size=X`: `<interface><driver rx_queue_size=X/>`
+  * `--interface driver.txmode=X`: `<interface><driver txmode=X/>`
+  * `--interface driver.tx_queue_size=X`: `<interface><driver tx_queue_size=X/>`
+  * `--interface driver.host.csum=X`: `<interface><driver><host csum=X/>`
+  * `--interface driver.host.gso=X`: `<interface><driver><host gso=X/>`
+  * `--interface driver.host.tso4=X`: `<interface><driver><host tso4=X/>`
+  * `--interface driver.host.tso6=X`: `<interface><driver><host tso6=X/>`
+  * `--interface driver.host.ecn=X`: `<interface><driver><host ecn=X/>`
+  * `--interface driver.host.ufo=X`: `<interface><driver><host ufo=X/>`
+  * `--interface driver.host.mrg_rxbuf=X`: `<interface><driver><host mrg_rxbuf=X/>`
+  * `--interface driver.guest.csum=X`: `<interface><driver><guest csum=X/>`
+  * `--interface driver.guest.tso4=X`: `<interface><driver><guest tso4=X/>`
+  * `--interface driver.guest.tso6=X`: `<interface><driver><guest tso6=X/>`
+  * `--interface driver.guest.ecn=X`: `<interface><driver><guest ecn=X/>`
+  * `--interface driver.guest.ufo=X`: `<interface><driver><guest ufo=X/>`
+  * `--interface filterref.parameter[0-9]*.name=X`: <interface><filterref><parameter name=X/>`
+  * `--interface filterref.parameter[0-9]*.value=X`: <interface><filterref><parameter value=X/>`
+  * `--interface guest.dev=X`: `<interface><guest dev=X/>`
   * `--interface rom.enabled=on|off`: `<interface><rom enabled=X/>`
-  * XXX
+  * `--interface script.path=`: `<interface><script path=X/>`
+  * `--interface source.address=`: `<interface><source address=X/>`
+  * `--interface source.bridge=`: `<interface><source bridge=X/>`
+  * `--interface source.dev=`: `<interface><source dev=X/>`
+  * `--interface source.network=`: `<interface><source network=X/>`
+  * `--interface source.port=`: `<interface><source port=X/>`
+  * `--interface source.local.address=`: `<interface><local address=X/>`
+  * `--interface source.local.port=`: `<interface><local port=X/>`
+  * `--interface source.reconnect.enabled=yes|no`: `<interface><source><reconnect enabled=X/>`
+  * `--interface source.reconnect.timeout=X`: `<interface><source><reconnect timeout=X/>`
+  * `--interface tune.sndbuf=`: `<interface><tune><sndbuf>X`
+  * `--interface vlan.trunk`: `<interface><vlan trunk=X/>`
+  * `--interface vlan.tag[0-9]".id`: `<interface><vlan><tag id=X/>`
+  * `--interface vlan.tag[0-9]".nativeMode`: `<interface><vlan><tag nativeMode=X/>`
 
 * `--input`: ([libvirt input docs](https://libvirt.org/formatdomain.html#elementsInput))
   * `--input model=X`: `<input model=X/>`
   * `--input source.evdev=X`: `<input><source evdev=X/>`
 
 * `--graphics`: ([libvirt graphics docs](https://libvirt.org/formatdomain.html#elementsGraphics))
-  * XXX
+  * `--graphics autoport=on|off`: `<graphics autoport=X>`
+  * `--graphics connected=X`: `<graphics connected=X>`
+  * `--graphics display=X`: `<graphics display=X>`
+  * `--graphics fullscreen=on|off`: `<graphics fullscreen=X>`
+  * `--graphics multiUser=on|off`: `<graphics multiUser=X>`
+  * `--graphics replaceUser=on|off`: `<graphics replaceUser=X>`
+  * `--graphics sharePolicy=X`: `<graphics sharePolicy=X>`
+  * `--graphics websocket=X`: `<graphics websocket=X>`
+  * `--graphics xauth=X`: `<graphics xauth=X>`
+  * `--graphics channel[0-9]*.name=X`: `<graphics><channel name=X/>`
+  * `--graphics channel[0-9]*.mode=X`: `<graphics><channel mode=X/>`
+  * `--graphics jpeg.compression=X`: `<graphics><jpeg compression=X/>`
+  * `--graphics playback.compression=X`: `<graphics><playback compression=X/>`
+  * `--graphics zlib.compression=X`: `<graphics><zlib compression=X/>`
 
 * `--video`: ([libvirt video docs](https://libvirt.org/formatdomain.html#elementsVideo))
   * `--video driver.vgaconf=X`: `<video><driver vgaconf=X/>`
@@ -383,6 +449,6 @@
   * `--pm`: ([libvirt powermanagement docs](https://libvirt.org/formatdomain.html#elementsPowerManagement))
   * `--security`: ([libvirt seclabel docs](https://libvirt.org/formatdomain.html#seclabel))
   * `--sound`: ([libvirt sound docs](https://libvirt.org/formatdomain.html#elementsSound))
-  * `--watchdog`: ([libvirt watchdog docs])(https://libvirt.org/formatdomain.html#elementsWatchdog))
+  * `--watchdog`: ([libvirt watchdog docs](https://libvirt.org/formatdomain.html#elementsWatchdog))
   * `--panic`: ([libvirt panic docs](https://libvirt.org/formatdomain.html#elementsPanic))
   * `--tpm`: ([libvirt tpm docs](https://libvirt.org/formatdomain.html#elementsTpm))
