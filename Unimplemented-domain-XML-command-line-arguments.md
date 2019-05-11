@@ -65,12 +65,6 @@
   * `--cputune memorytune[0-9]*.node[0-9]*.id`: `<memorytune><node id=X/>`
   * `--cputune memorytune[0-9]*.node[0-9]*.bandwidth`: `<memorytune><node bandwidth=X/>`
 
-* `--memtune`: ([libvirt memtune docs](https://libvirt.org/formatdomain.html#elementsMemoryTuning))
-  * `--memtune hard_limit.unit=`: `<hard_limit unit=X/>`
-  * `--memtune soft_limit.unit=`: `<soft_limit unit=X/>`
-  * `--memtune swap_hard_limit.unit=`: `<swap_hard_limit unit=X/>`
-  * `--memtune min_guarantee.unit=`: `<min_guarantee unit=X/>`
-
 * `--numatune`: ([libvirt numatune docs](https://libvirt.org/formatdomain.html#elementsNUMATuning))
   * `--numatune memory.placement=`: `<numatune><memory placement=X/>`
   * `--numatune memnode[0-9]*.cellid=`: `<numatune><memnode cellid=X/>`
@@ -78,10 +72,16 @@
   * `--numatune memnode[0-9]*.nodeset=`: `<numatune><memnode nodeset=X/>`
 
 * `--blkiotune`: ([libvirt blkiotune docs](https://libvirt.org/formatdomain.html#elementsBlockTuning))
+  * convert blkiotune.device to a list
   * `--blkiotune device[0-9]*.read_bytes_sec`: `<device><read_bytes_sec>X`
   * `--blkiotune device[0-9]*.write_bytes_sec`: `<device><write_bytes_sec>X`
   * `--blkiotune device[0-9]*.read_iops_sec`: `<device><read_iops_sec>X`
   * `--blkiotune device[0-9]*.write_iops_sec`: `<device><write_iops_sec>X`
+
+* `--memorybacking`: ([libvirt memorybacking docs](https://libvirt.org/formatdomain.html#elementsMemoryBacking))
+  * convert hugepages.page to a list
+  * `--memorybacking discard=on|off`: `<discard/>`
+  * `--memorybacking allocation.mode=`: `<allocation mode=X>`
 
 * `--cpu`: ([libvirt cpu docs](https://libvirt.org/formatdomain.html#elementsCPU))
   * `--cpu check`: `<cpu check=X>`
@@ -391,18 +391,6 @@
   * `--iothreads iothreads=`: `<domain><iothreads>X</iothreads>`
   * `--iothreads iothreadids.iothreads[0-9]*.id`: `<domain><iothreadids><iothread id=X>` attribute
 
-* `--memorybacking`: ([libvirt memorybacking docs](https://libvirt.org/formatdomain.html#elementsMemoryBacking))
-  * `--memorybacking hugepages=on|off`: `<hugepages/>`
-  * `--memorybacking hugepages.page[0-9]*.size`: `<hugepages><page size=X/>`
-  * `--memorybacking hugepages.page[0-9]*.unit`: `<hugepages><page unit=X/>`
-  * `--memorybacking hugepages.page[0-9]*.nodeset`: `<hugepages><page nodeset=X/>`
-  * `--memorybacking nosharepages=on|off`: `<nosharepages/>`
-  * `--memorybacking locked=on|off`: `<locked/>`
-  * `--memorybacking discard=on|off`: `<discard/>`
-  * `--memorybacking source.type=`: `<source type=X>`
-  * `--memorybacking access.mode=`: `<access mode=X>`
-  * `--memorybacking allocation.mode=`: `<allocation mode=X>`
-
 * `--keywrap`: ([libvirt keywrap docs](https://libvirt.org/formatdomain.html#keywrap)]
   * `--keywrap cipher[0-9]*.name=`: `<keywrap><cipher name=X/>`
   * `--keywrap cipher[0-9]*.state=on|off`: `<keywrap><cipher state=X/>`
@@ -452,6 +440,7 @@
 
 ### Command line options that are up to date
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
+  * `--memtune`: ([libvirt memtune docs](https://libvirt.org/formatdomain.html#elementsMemoryTuning))
   * `--resource`: ([libvirt resource docs](https://libvirt.org/formatdomain.html#resPartition))
   * `--pm`: ([libvirt powermanagement docs](https://libvirt.org/formatdomain.html#elementsPowerManagement))
   * `--security`: ([libvirt seclabel docs](https://libvirt.org/formatdomain.html#seclabel))
