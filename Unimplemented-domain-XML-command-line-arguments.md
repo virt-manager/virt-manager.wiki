@@ -94,24 +94,24 @@
   * `--cpu cell[0-9]*.discard`: <cell discard=X>`
 
 * `--features`: ([libvirt features docs](https://libvirt.org/formatdomain.html#elementsFeatures))
-  * `--features hyperv.vpindex=on|off`: `<hyperv><vpindex state=on|off/>`
-  * `--features hyperv.runtime=on|off`: `<hyperv><vpindex runtime=on|off/>`
-  * `--features hyperv.vendor_id=on|off`: `<hyperv><vendor_id state=on|off/>`
+  * `--features hyperv.vpindex.state=on|off`: `<hyperv><vpindex state=on|off/>`
+  * `--features hyperv.vpindex.runtime=on|off`: `<hyperv><vpindex runtime=on|off/>`
+  * `--features hyperv.vendor_id.state=on|off`: `<hyperv><vendor_id state=on|off/>`
   * `--features hyperv.vendor_id.value=X`: `<hyperv><vendor_id value=X/>`
   * `--features hyperv.frequencies=on|off`: `<hyperv><frequencies runtime=on|off/>`
-  * `--features hyperv.reenlightenment=on|off`: `<hyperv><reenlightenment state=on|off/>`
-  * `--features hyperv.tlbflush=on|off`: `<hyperv><tlbflush state=on|off/>`
-  * `--features hyperv.ipi=on|off`: `<hyperv><ipi runtime=on|off/>`
-  * `--features hyperv.evmcs=on|off`: `<hyperv><evmcs state=on|off/>`
+  * `--features hyperv.reenlightenment.state=on|off`: `<hyperv><reenlightenment state=on|off/>`
+  * `--features hyperv.tlbflush.state=on|off`: `<hyperv><tlbflush state=on|off/>`
+  * `--features hyperv.ipi.runtime=on|off`: `<hyperv><ipi runtime=on|off/>`
+  * `--features hyperv.evmcs.state=on|off`: `<hyperv><evmcs state=on|off/>`
   * `--features msrs.unknown=X`: `<msrs unknown=X/>`
   * `--features ioapic.driver=X`: `<ioapic driver=X/>`
-  * `--features htm=X`: `<htm state=X/>`
+  * `--features htm.state=X`: `<htm state=X/>`
   * `--features hpt.resizing=X`: `<hpt resizing=X/>`
   * `--features hpt.maxpagesize=X`: `<hpt><maxpaesize>X`
-  * `--features hpt.maxpagesize.unit=X`: `<hpt><maxpagesize unix=X>`
+  * `--features hpt.maxpagesize.unit=X`: `<hpt><maxpagesize unit=X>`
   * `--features smm.tseg=X`: `<smm><tseg>X`
   * `--features smm.tseg.unit=X`: `<smm><tseg unit=X>`
-  * `--features nested-hv=X`: `<nested-hv state=X/>`
+  * `--features nested-hv.state=X`: `<nested-hv state=X/>`
 
 * `--clock`: ([libvirt clock docs](https://libvirt.org/formatdomain.html#elementsTime))
   * `--clock timezone=X`: `<clock timezone=X>`
