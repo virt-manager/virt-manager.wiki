@@ -13,12 +13,6 @@
   * `--boot inituser`: `<os><inituser>`
   * `--boot initgroup`: `<os><initgroup>`
 
-* `--vcpus` ([libvirt vcpus docs](https://libvirt.org/formatdomain.html#elementsCPUAllocation))
-  * `--vcpus vcpu[0-9]*.id`: `<vcpus><vcpu id=X>`
-  * `--vcpus vcpu[0-9]*.enabled`: `<vcpus><vcpu enabled=yes|no>`
-  * `--vcpus vcpu[0-9]*.hotpluggable`: `<vcpus><vcpu hotpluggable=yes|no>`
-  * `--vcpus vcpu[0-9]*.order`: `<vcpus><vcpu order=X>`
-
 * `--cputune` ([libvirt cputune docs](https://libvirt.org/formatdomain.html#elementsCPUTuning))
   * `--cputune emulatorpin.cpuset`: `<emulatorpin cpuset=X/>`
   * `--cputune iothreadpin[0-9]*.iothread`: `<iothreadpin iothread=X/>`
@@ -65,11 +59,6 @@
   * `--blkiotune device[0-9]*.read_iops_sec`: `<device><read_iops_sec>X`
   * `--blkiotune device[0-9]*.write_iops_sec`: `<device><write_iops_sec>X`
 
-* `--memorybacking`: ([libvirt memorybacking docs](https://libvirt.org/formatdomain.html#elementsMemoryBacking))
-  * convert hugepages.page to a list
-  * `--memorybacking discard=on|off`: `<discard/>`
-  * `--memorybacking allocation.mode=`: `<allocation mode=X>`
-
 * `--cpu`: ([libvirt cpu docs](https://libvirt.org/formatdomain.html#elementsCPU))
   * `--cpu check`: `<cpu check=X>`
   * `--cpu model.fallback`: `<model fallback=X/>`
@@ -101,7 +90,15 @@
   * `--clock timezone=X`: `<clock timezone=X>`
   * `--clock adjustment=X`: `<clock adjustment=X>`
   * `--clock basis=X`: `<clock basis=X>`
-  * Fine grained timer config
+  * `--clock timer[0-9]*.name`: `<clock><timer name=X/>`
+  * `--clock timer[0-9]*.present=yes|no`: `<clock><timer present=X/>`
+  * `--clock timer[0-9]*.tickpolicy=yes|no`: `<clock><timer present=X/>`
+  * `--clock timer[0-9]*.track=`: `<clock><timer track=X/>`
+  * `--clock timer[0-9]*.mode=`: `<clock><timer mode=X/>`
+  * `--clock timer[0-9]*.frequency=`: `<clock><timer frequency=X/>`
+  * `--clock timer[0-9]*.catchup.threshold=`: `<clock><timer><catchup threshold=X/>`
+  * `--clock timer[0-9]*.catchup.slew=`: `<clock><timer><catchup slew=X/>`
+  * `--clock timer[0-9]*.catchup.limit=`: `<clock><timer><catchup limit=X/>`
 
 * `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
   * `--disk model=X`: `<disk model=X>`
@@ -386,6 +383,8 @@
   * `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
   * `--sysinfo` ([libvirt sysinfo docs](https://libvirt.org/formatdomain.html#elementsSysinfo))
   * `--metadata` ([libvirt metadata docs](https://libvirt.org/formatdomain.html#elementsMetadata))
+  * `--vcpus` ([libvirt vcpus docs](https://libvirt.org/formatdomain.html#elementsCPUAllocation))
+  * `--memorybacking`: ([libvirt memorybacking docs](https://libvirt.org/formatdomain.html#elementsMemoryBacking))
   * char devices: (--channel, --serial, --parallel, --console, --rng, --redirdev, --smartcard): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
   * shared device virtio options ([libvirt virtio options docs](https://libvirt.org/formatdomain.html#elementsVirtio))
   * shared device address options ([libvirt address docs](https://libvirt.org/formatdomain.html#elementsAddress))
