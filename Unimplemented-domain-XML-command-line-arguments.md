@@ -258,31 +258,6 @@
   * `--hostdev source.vendor.id=X`: `<hostdev><source><vendor id=X/>`
   * ip configuration options. for both <hostdev> and <hostdev><source> possibly
 
-* char source options (----channel, --serial, --parallel, --console, --rng, --redirdev): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
-  * `log.append=yes|no`: `<log append=X/>`
-  * `log.file=X`: `<log file=X/>`
-  * `protocol.type=X`: `<protocol type=X/>`
-  * `source[0-9]*.append=on|off`: `<source append=X/>`
-  * `source[0-9]*.channel=X`: `<source channel=X/>`
-  * `source[0-9]*.host=X`: `<source host=X/>`
-  * `source[0-9]*.master=X`: `<source master=X/>`
-  * `source[0-9]*.mode=X`: `<source mode=X/>`
-  * `source[0-9]*.path=X`: `<source path=X/>`
-  * `source[0-9]*.service=X`: `<source service=X/>`
-  * `source[0-9]*.slave=X`: `<source slave=X/>`
-  * `source[0-9]*.tls=yes|no`: `<source tls=X/>`
-  * `source[0-9]*.reconnect.enabled=yes|no`: `<source><reconnect enabled=X/>`
-  * `source[0-9]*.reconnect.timeout=X`: `<source><reconnect timeout=X/>`
-  * `source[0-9]*.seclabel.*`: `<source><seclabel>` config
-
-* `--redirdev`: ([libvirt redirdev docs](https://libvirt.org/formatdomain.html#elementsRedir))
-  * char source properties listed above
-
-* `--smartcard`: ([libvirt smartcard docs](https://libvirt.org/formatdomain.html#elementsSmartcard))
-  * char source propeties listed above
-  * `--smartcard certificate[0-9]*=`: `<smartcard><certificate>X`
-  * `--smartcard database=`: `<smartcard><database>X`
-
 * `--interface`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
   * all hostdev subsys properties: managed, sgio, rawio, etc.
   * ip configuration options. for both <interface> and <interface><source> possibly
@@ -362,18 +337,12 @@
   * `--video model.primary=on|off`: `<video><model primary=X/>`
   * virtio device options
 
-* char devices: `--serial`, `--parallel`, `--console`, `--channel`: ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole))
-  * char source options listed above
-  * `target.port`: `<target port=X>`
-  * `target.model.name`: `<target><model name=X/>`
-
 * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
   * `--memballoon autodeflate=on|off`: `<memballoon autodeflate=X/>`
   * `--memballoon stats.period=X`: `<memballoon><stats period=X/>`
   * virtio device options
 
 * `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
-  * char source options above
   * virtio device options
 
 * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
@@ -381,9 +350,6 @@
   * `--memdev source.alignsize=X`: `<memory><source><alignsize>X`
   * `--memdev source.pmem=on|off`: `<memory><source><pmem/>`
   * `--memdev target.readonly=on|off`: `<memory><target><readonly/>`
-
-* `--vsock`: ([libvirt vsock docs](https://libvirt.org/formatdomain.html#vsock)
-  * `--vsock cid.address=`: `<vsock><cid address=X/>`
 
 
 ### New command line options
@@ -448,3 +414,6 @@
   * `--watchdog`: ([libvirt watchdog docs](https://libvirt.org/formatdomain.html#elementsWatchdog))
   * `--panic`: ([libvirt panic docs](https://libvirt.org/formatdomain.html#elementsPanic))
   * `--tpm`: ([libvirt tpm docs](https://libvirt.org/formatdomain.html#elementsTpm))
+  * char devices: (--channel, --serial, --parallel, --console, --rng, --redirdev, --smartcard): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
+  * `--vsock`: ([libvirt vsock docs](https://libvirt.org/formatdomain.html#vsock)
+  * `--smartcard`: ([libvirt smartcard docs](https://libvirt.org/formatdomain.html#elementsSmartcard))
