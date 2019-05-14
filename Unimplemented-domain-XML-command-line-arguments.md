@@ -26,7 +26,6 @@
   * `--sysinfo chassis.version`: `<chassis><entry name='version'>X</entry>`
 
 * `--vcpus` ([libvirt vcpus docs](https://libvirt.org/formatdomain.html#elementsCPUAllocation))
-  * `--vcpus current`: `<vcpu current=X>`
   * `--vcpus vcpu[0-9]*.id`: `<vcpus><vcpu id=X>`
   * `--vcpus vcpu[0-9]*.enabled`: `<vcpus><vcpu enabled=yes|no>`
   * `--vcpus vcpu[0-9]*.hotpluggable`: `<vcpus><vcpu hotpluggable=yes|no>`
@@ -90,8 +89,8 @@
   * `--cpu topology.sockets`: `<topology sockets=X/>`
   * `--cpu topology.cores`: `<topology cores=X/>`
   * `--cpu topology.threads`: `<topology threads=X/>`
-  * `--cpu cell[0-9]*.memAccess`: <cell memAccess=X>`
-  * `--cpu cell[0-9]*.discard`: <cell discard=X>`
+  * `--cpu cell[0-9]*.memAccess`: `<cell memAccess=X>`
+  * `--cpu cell[0-9]*.discard`: `<cell discard=X>`
 
 * `--features`: ([libvirt features docs](https://libvirt.org/formatdomain.html#elementsFeatures))
   * `--features hyperv.vpindex.state=on|off`: `<hyperv><vpindex state=on|off/>`
@@ -258,7 +257,7 @@
   * `--hostdev source.vendor.id=X`: `<hostdev><source><vendor id=X/>`
   * ip configuration options. for both <hostdev> and <hostdev><source> possibly
 
-* `--interface`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
+* `--interface`/`--network`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
   * all hostdev subsys properties: managed, sgio, rawio, etc.
   * ip configuration options. for both <interface> and <interface><source> possibly
   * `--interface backend.tap=`: `<interface><backend tap=X/>`
