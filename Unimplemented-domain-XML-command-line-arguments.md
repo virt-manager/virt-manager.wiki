@@ -2,28 +2,16 @@
 
 ### Extensions to existing command line options
 
-* `--metadata` ([libvirt metadata docs](https://libvirt.org/formatdomain.html#elementsMetadata))
-  * `--metadata genid`: `<domain><genid>` element
-
 * `--boot` ([libvirt boot docs](https://libvirt.org/formatdomain.html#elementsOS))
   * `--boot firmware`: `<os firmware=X>`
-  * `--boot bootloader_args`: `<domain><bootloader_args>`
-  * `--boot acpi.table`: `<os><acpi><table>`
+  * `--boot bootloader_args`: `<domain><bootloader_args>X`
+  * `--boot acpi.table`: `<os><acpi><table>X`
   * `--boot acpi.table.type`: `<os><acpi><table type=X>`
-  * `--boot initenv`: `<os><initenv>`
-    * This may require special handling, like `--boot initargs`
+  * `--boot initenv[0-9]*.name=X`: `<os><initenv name=X>`
+  * `--boot initenv[0-9]*=X`: `<os><initenv>X`
   * `--boot initdir`: `<os><initdir>`
   * `--boot inituser`: `<os><inituser>`
   * `--boot initgroup`: `<os><initgroup>`
-
-* `--sysinfo` ([libvirt sysinfo docs](https://libvirt.org/formatdomain.html#elementsSysinfo))
-  * `--sysinfo oemStrings.entry`: `<oemStrings><entry>X</entry>`
-    * This may require some special handling
-  * `--sysinfo chassis.asset`: `<chassis><entry name='asset'>X</entry>`
-  * `--sysinfo chassis.manufacturer`: `<chassis><entry name='manufacturer'>X</entry>`
-  * `--sysinfo chassis.serial`: `<chassis><entry name='serial'>X</entry>`
-  * `--sysinfo chassis.sku`: `<chassis><entry name='sku'>X</entry>`
-  * `--sysinfo chassis.version`: `<chassis><entry name='version'>X</entry>`
 
 * `--vcpus` ([libvirt vcpus docs](https://libvirt.org/formatdomain.html#elementsCPUAllocation))
   * `--vcpus vcpu[0-9]*.id`: `<vcpus><vcpu id=X>`
@@ -86,9 +74,6 @@
   * `--cpu check`: `<cpu check=X>`
   * `--cpu model.fallback`: `<model fallback=X/>`
   * `--cpu model.vendor_id`: `<model vendor_id=X/>`
-  * `--cpu topology.sockets`: `<topology sockets=X/>`
-  * `--cpu topology.cores`: `<topology cores=X/>`
-  * `--cpu topology.threads`: `<topology threads=X/>`
   * `--cpu cell[0-9]*.memAccess`: `<cell memAccess=X>`
   * `--cpu cell[0-9]*.discard`: `<cell discard=X>`
 
@@ -117,18 +102,6 @@
   * `--clock adjustment=X`: `<clock adjustment=X>`
   * `--clock basis=X`: `<clock basis=X>`
   * Fine grained timer config
-
-* shared device options:
-  *  device virtio options ([libvirt virtio options docs](https://libvirt.org/formatdomain.html#elementsVirtio))
-    * `driver.iommu=on|off`: `<driver iommu=on|off>`
-    * `driver.ats=on|off`: `<driver ats=on|off>`
-  * device boot options
-    * `boot.loadparm=`: `<boot loadparm=X/>` (<disk> and <interface> only)
-  * device alias options
-    * `alias.name=`: `<alias name=X/>`
-  * device address options ([libvirt address docs](https://libvirt.org/formatdomain.html#elementsAddress))
-    * `address.zpic.uid=`: `<address><zpci uid=x/>`
-    * `address.zpic.fid=`: `<address><zpci fid=x/>`
 
 * `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
   * `--disk model=X`: `<disk model=X>`
@@ -334,15 +307,10 @@
   * `--video driver.vgaconf=X`: `<video><driver vgaconf=X/>`
   * `--video model.acceleration.accel2d=on|off`: `<video><model><acceleration accel2d=X/>`
   * `--video model.primary=on|off`: `<video><model primary=X/>`
-  * virtio device options
 
 * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
   * `--memballoon autodeflate=on|off`: `<memballoon autodeflate=X/>`
   * `--memballoon stats.period=X`: `<memballoon><stats period=X/>`
-  * virtio device options
-
-* `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
-  * virtio device options
 
 * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
   * `--memdev discard=on|off`: `<memory discard=X>`
@@ -413,6 +381,11 @@
   * `--watchdog`: ([libvirt watchdog docs](https://libvirt.org/formatdomain.html#elementsWatchdog))
   * `--panic`: ([libvirt panic docs](https://libvirt.org/formatdomain.html#elementsPanic))
   * `--tpm`: ([libvirt tpm docs](https://libvirt.org/formatdomain.html#elementsTpm))
-  * char devices: (--channel, --serial, --parallel, --console, --rng, --redirdev, --smartcard): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
   * `--vsock`: ([libvirt vsock docs](https://libvirt.org/formatdomain.html#vsock)
   * `--smartcard`: ([libvirt smartcard docs](https://libvirt.org/formatdomain.html#elementsSmartcard))
+  * `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
+  * `--sysinfo` ([libvirt sysinfo docs](https://libvirt.org/formatdomain.html#elementsSysinfo))
+  * `--metadata` ([libvirt metadata docs](https://libvirt.org/formatdomain.html#elementsMetadata))
+  * char devices: (--channel, --serial, --parallel, --console, --rng, --redirdev, --smartcard): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
+  * shared device virtio options ([libvirt virtio options docs](https://libvirt.org/formatdomain.html#elementsVirtio))
+  * shared device address options ([libvirt address docs](https://libvirt.org/formatdomain.html#elementsAddress))
