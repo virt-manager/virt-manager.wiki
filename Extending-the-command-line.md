@@ -5,10 +5,9 @@ A bit of background: libvirt VM configuration is in XML format. It has [quite an
 For this example patch, we are going to expose a similar property: `<graphics><zlib compression='auto|never|always/>`
 The details of what this option does is actually not important for this exercise; when extending virt-xml/virt-install we actually don't need to care much about how the underlying feature works. The job of these tools is largely just to build and process the XML correctly. It is the job of libvirt and qemu to make sure the feature actually works.
 
-XXX You can see the completed virt-xml git commit over here.
-XXX link contributing guidelines.
-XXX link to final commit
+You can see the complete upstream commit at: https://github.com/virt-manager/virt-manager/commit/6394ab7f9a7c539d80933d561355df6d47426041
 
+XXX link contributing guidelines.
 
 ## Run the test suite
 
@@ -31,7 +30,7 @@ The virtinst/ directory contains the internal XML building API used by all the t
 * virtinst/devices/disk.py: `<domain><devices><disk>`
 * virtinst/domain/cpu.py: `<domain><cpu>`
 * virtinst/domain/os.py: `<domain><os>`
-* etc.
+* ...
 
 If you aren't sure what file or class you need to alter, try grepping for a property you know that virt-install already supports. So, for example, using `virt-install --graphics=?` I see that there's a property named passwdValidTo. Doing `git grep passwdValidTo` will point to `virtinst/device/graphics.py`. Command line names don't always map to internal names but it's a starting point.
 
@@ -154,9 +153,21 @@ For each new option sub property, the general rule is we don't need to explicitl
 
 ## Submit the patch!
 
+Model your commit message after the example commit listed at the start.
+
+
+
 XXX link to contributing guideline
 
 
 ## More advanced additions
 
-XXX commit list
+Not all command line extensions are simple. Here's some less obvious examples:
+
+* Adding a multi option which can take optional [0-9]* regex:
+  * --vcpus vcpus.vcpu[0-9]*.X: [commit](https://github.com/virt-manager/virt-manager/commit/334d18ab93823b0eb9d3a96edc3b487ed698f937)
+  * --sysinfo oemStrings.entry[0-9]*.X: [commit](https://github.com/virt-manager/virt-manager/commit/7083294e2c12755afb284fee673504ef27976510)
+
+* Converting old single options to multioption style
+  * --disk source.host.X converted to --disk source.host[0-9]*.X: [commit](https://github.com/virt-manager/virt-manager/commit/7c835321beb136c454cd801524212cf56136ac13)
+  * --blkiotune device.* converted to --blkiotune device[0-9]*.X: [commit](https://github.com/virt-manager/virt-manager/commit/9d3ad1ed56df5ab47baaa3a40151f4b425927776)
