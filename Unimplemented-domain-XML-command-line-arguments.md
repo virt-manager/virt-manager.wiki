@@ -298,7 +298,6 @@
   * `--graphics channel[0-9]*.mode=X`: `<graphics><channel mode=X/>`
   * `--graphics jpeg.compression=X`: `<graphics><jpeg compression=X/>`
   * `--graphics playback.compression=X`: `<graphics><playback compression=X/>`
-  * `--graphics zlib.compression=X`: `<graphics><zlib compression=X/>`
 
 * `--video`: ([libvirt video docs](https://libvirt.org/formatdomain.html#elementsVideo))
   * `--video driver.vgaconf=X`: `<video><driver vgaconf=X/>`
