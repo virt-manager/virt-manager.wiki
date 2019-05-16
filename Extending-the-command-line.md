@@ -1,4 +1,4 @@
-virt-manager ships with a tool called virt-xml, which enables editing libvirt XML from the command line in one shot. This page will walk through an example of patching virt-xml to support a new libvirt XML value. All this code is shared with virt-install as well, so both tools benefit.
+This page will walk through an example of patching virt-install and virt-xml to support a new libvirt domain XML value.
 
 A bit of background: libvirt VM configuration is in XML format. It has [quite an extensive XML schema](http://libvirt.org/formatdomain.html). For QEMU/KVM guests, most of the XML attributes map to qemu command line values. QEMU is always adding new emulated hardware and new features, which in turn require the XML schema to be extended. For example, [this libvirt commit](https://github.com/libvirt/libvirt/commit/08d07e5fd8a4c072bf040b3949bbd969f98d1081) allows disabling SPICE graphics drag and drop support by adding `<filetransfer enable='no/>` to `<domain><devices><graphics>`.
 
