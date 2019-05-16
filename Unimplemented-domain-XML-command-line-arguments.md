@@ -1,5 +1,7 @@
 ### Last synced with libvirt release: **5.3.0**
 
+This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
+
 ### Extensions to existing command line options
 
 * `--boot` ([libvirt boot docs](https://libvirt.org/formatdomain.html#elementsOS))
