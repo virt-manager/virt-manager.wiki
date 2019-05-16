@@ -7,11 +7,9 @@ The details of what this option does is actually not important for this exercise
 
 You can see the complete upstream commit at: https://github.com/virt-manager/virt-manager/commit/6394ab7f9a7c539d80933d561355df6d47426041
 
-XXX link contributing guidelines.
-
 ## Run the test suite
 
-Run the test suite with:
+Glance through [CONTRIBUTING.md](https://github.com/virt-manager/virt-manager/blob/master/CONTRIBUTING.md) first, and then run the test suite with:
 
 ```sh
 ./setup.py test
@@ -153,11 +151,7 @@ For each new option sub property, the general rule is we don't need to explicitl
 
 ## Submit the patch!
 
-Model your commit message after the example commit listed at the start.
-
-
-
-XXX link to contributing guideline
+Model your commit message after the example commit listed at the start. See [CONTRIBUTING.md](https://github.com/virt-manager/virt-manager/blob/master/CONTRIBUTING.md) for more details about submitting patches.
 
 
 ## More advanced additions
