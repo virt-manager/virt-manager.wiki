@@ -104,7 +104,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 
 * `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
   * `--disk model=X`: `<disk model=X>`
-  * `--disk rawio=on|off`: `<disk rawio=>`
   * `--disk source.tls=on|off`: `<source tls=yes|no>`
   * `--disk source.mode=X`: `<source mode=X>`
   * `--disk source.host[0-9]*.
@@ -152,7 +151,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk driver.iothread=X`: `<disk><driver iothread=X>`
   * `--disk driver.queues=X`: `<disk><driver queues=X>`
   * `--disk backenddomain.name=X`: `<disk><backenddomain name=X/>`
-  * `--disk wwn=X`: `<disk><wwn>X`
   * `--disk product=X`: `<disk><product>X`
   * `--disk vendor=X`: `<disk><vendor>X`
 
@@ -307,7 +305,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--video model.primary=on|off`: `<video><model primary=X/>`
 
 * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
-  * `--memballoon autodeflate=on|off`: `<memballoon autodeflate=X/>`
   * `--memballoon stats.period=X`: `<memballoon><stats period=X/>`
 
 * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
