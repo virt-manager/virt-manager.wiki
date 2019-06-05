@@ -315,10 +315,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 
 
 ### New command line options
-* `--iothreads`: ([libvirt iothread docs](https://libvirt.org/formatdomain.html#elementsIOThreadsAllocation))
-  * `--iothreads iothreads=`: `<domain><iothreads>X</iothreads>`
-  * `--iothreads iothreadids.iothreads[0-9]*.id`: `<domain><iothreadids><iothread id=X>` attribute
-
 * `--keywrap`: ([libvirt keywrap docs](https://libvirt.org/formatdomain.html#keywrap)]
   * `--keywrap cipher[0-9]*.name=`: `<keywrap><cipher name=X/>`
   * `--keywrap cipher[0-9]*.state=on|off`: `<keywrap><cipher state=X/>`
@@ -383,6 +379,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--metadata` ([libvirt metadata docs](https://libvirt.org/formatdomain.html#elementsMetadata))
   * `--vcpus` ([libvirt vcpus docs](https://libvirt.org/formatdomain.html#elementsCPUAllocation))
   * `--memorybacking`: ([libvirt memorybacking docs](https://libvirt.org/formatdomain.html#elementsMemoryBacking))
+  * `--iothreads`: ([libvirt iothread docs](https://libvirt.org/formatdomain.html#elementsIOThreadsAllocation))
   * char devices: (--channel, --serial, --parallel, --console, --rng, --redirdev, --smartcard): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
   * shared device virtio options ([libvirt virtio options docs](https://libvirt.org/formatdomain.html#elementsVirtio))
   * shared device address options ([libvirt address docs](https://libvirt.org/formatdomain.html#elementsAddress))
