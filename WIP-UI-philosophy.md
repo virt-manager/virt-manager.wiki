@@ -57,13 +57,18 @@ Here's some of the things the current UI supports that fit this bucket:
 * Libvirt virtual network management
 * Ideally every VM UI edit operation should be justifiable in this context
 
-### Advanced virt user
+### Advanced virt user or usecase
 
-They have some experience with libvirt XML or qemu command line. They know that they need some advanced XML knob for the domain or their device. We want virt-manager to still be useful to these users for fullfilling advanced and intermediate needs, but not get in the way or prevent usage of their advanced config. Some examples:
-* Anyone managing many hosts and many VMs
-* Anyone needing nearly all performance tuning configuration
-* Generally anybody that knows the qemu command line or XML config options they want
-* Generally any use case that requires special host or guest configuration outside virt-manager
+An advanced virt user likely has some experience with libvirt XML or qemu command line. They may know that they need some advanced XML knob for their VMs, or some special host config or performance options. They may be running virt in an advanced environment that depends on non-standard host configuration.
+
+We want virt-manager to still be useful to these users for fulfilling basic and intermediate needs, but not get in the way or prevent usage of their advanced config, within reason.
+
+Some examples:
+* usecase: managing many hosts and many VMs
+* usecase: require tweaking anything but the most standard <domain> performance options
+* usecase: generally anything that requires special host or guest configuration outside virt-manager
+* user: Generally anybody that knows the qemu command line or XML config options they want
+
 
 ## Previously rejected/removed UI elements
 
