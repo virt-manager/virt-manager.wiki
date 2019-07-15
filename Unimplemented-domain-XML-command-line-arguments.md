@@ -92,12 +92,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--clock timezone=X`: `<clock timezone=X>`
   * `--clock adjustment=X`: `<clock adjustment=X>`
   * `--clock basis=X`: `<clock basis=X>`
-  * `--clock timer[0-9]*.name`: `<clock><timer name=X/>`
-  * `--clock timer[0-9]*.present=yes|no`: `<clock><timer present=X/>`
-  * `--clock timer[0-9]*.tickpolicy=yes|no`: `<clock><timer present=X/>`
-  * `--clock timer[0-9]*.track=`: `<clock><timer track=X/>`
-  * `--clock timer[0-9]*.mode=`: `<clock><timer mode=X/>`
-  * `--clock timer[0-9]*.frequency=`: `<clock><timer frequency=X/>`
   * `--clock timer[0-9]*.catchup.threshold=`: `<clock><timer><catchup threshold=X/>`
   * `--clock timer[0-9]*.catchup.slew=`: `<clock><timer><catchup slew=X/>`
   * `--clock timer[0-9]*.catchup.limit=`: `<clock><timer><catchup limit=X/>`
