@@ -5,7 +5,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 ### Extensions to existing command line options
 
 * `--boot` ([libvirt boot docs](https://libvirt.org/formatdomain.html#elementsOS))
-  * `--boot firmware`: `<os firmware=X>`
   * `--boot bootloader_args`: `<domain><bootloader_args>X`
   * `--boot acpi.table`: `<os><acpi><table>X`
   * `--boot acpi.table.type`: `<os><acpi><table type=X>`
@@ -53,13 +52,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--numatune memnode[0-9]*.cellid=`: `<numatune><memnode cellid=X/>`
   * `--numatune memnode[0-9]*.mode=`: `<numatune><memnode mode=X/>`
   * `--numatune memnode[0-9]*.nodeset=`: `<numatune><memnode nodeset=X/>`
-
-* `--blkiotune`: ([libvirt blkiotune docs](https://libvirt.org/formatdomain.html#elementsBlockTuning))
-  * convert blkiotune.device to a list
-  * `--blkiotune device[0-9]*.read_bytes_sec`: `<device><read_bytes_sec>X`
-  * `--blkiotune device[0-9]*.write_bytes_sec`: `<device><write_bytes_sec>X`
-  * `--blkiotune device[0-9]*.read_iops_sec`: `<device><read_iops_sec>X`
-  * `--blkiotune device[0-9]*.write_iops_sec`: `<device><write_iops_sec>X`
 
 * `--cpu`: ([libvirt cpu docs](https://libvirt.org/formatdomain.html#elementsCPU))
   * `--cpu check`: `<cpu check=X>`
@@ -309,17 +301,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 
 
 ### New command line options
-* `--keywrap`: ([libvirt keywrap docs](https://libvirt.org/formatdomain.html#keywrap)]
-  * `--keywrap cipher[0-9]*.name=`: `<keywrap><cipher name=X/>`
-  * `--keywrap cipher[0-9]*.state=on|off`: `<keywrap><cipher state=X/>`
-
-* `--launchsecurity`: ([libvirt launchSecurity docs](https://libvirt.org/formatdomain.html#sev))
-  * `--launchsecurity type=`: `<launchSecurity type=X>`
-  * `--launchsecurity policy=`: `<launchSecurity><policy>X`
-  * `--launchsecurity cbitpos=`: `<launchSecurity><cbitpos>X`
-  * `--launchsecurity reducedPhysBits=`: `<launchSecurity><reducedPhysBits>X`
-  * `--launchsecurity dhCert=`: `<launchSecurity><dhCert>X`
-  * `--launchsecurity session=`: `<launchSecurity><session>X`
 
 * `--lease`: ([libvirt lease docs](https://libvirt.org/formatdomain.html#elementsLease)]
   * `--lease lockspace=`: `<lease><lockspace>X`
@@ -374,6 +355,9 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--vcpus` ([libvirt vcpus docs](https://libvirt.org/formatdomain.html#elementsCPUAllocation))
   * `--memorybacking`: ([libvirt memorybacking docs](https://libvirt.org/formatdomain.html#elementsMemoryBacking))
   * `--iothreads`: ([libvirt iothread docs](https://libvirt.org/formatdomain.html#elementsIOThreadsAllocation))
+  * `--blkiotune`: ([libvirt blkiotune docs](https://libvirt.org/formatdomain.html#elementsBlockTuning))
+  * `--keywrap`: ([libvirt keywrap docs](https://libvirt.org/formatdomain.html#keywrap)]
+  * `--launchsecurity`: ([libvirt launchSecurity docs](https://libvirt.org/formatdomain.html#sev))
   * char devices: (--channel, --serial, --parallel, --console, --rng, --redirdev, --smartcard): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
   * shared device virtio options ([libvirt virtio options docs](https://libvirt.org/formatdomain.html#elementsVirtio))
   * shared device address options ([libvirt address docs](https://libvirt.org/formatdomain.html#elementsAddress))
