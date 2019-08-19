@@ -35,17 +35,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--cputune emulatorsched.iothreads`: `<emulatorsched iothreads=X/>`
   * `--cputune emulatorsched.scheduler`: `<emulatorsched scheduler=X/>`
   * `--cputune emulatorsched.priority`: `<emulatorsched priority=X/>`
-  * `--cputune cachetune[0-9]*.vcpus`: `<cachetune vcpus=X>`
-  * `--cputune cachetune[0-9]*.cache[0-9]*.id`: `<cachetune><cache id=X/>`
-  * `--cputune cachetune[0-9]*.cache[0-9]*.level`: `<cachetune><cache leve=X/>`
-  * `--cputune cachetune[0-9]*.cache[0-9]*.type`: `<cachetune><cache type=X/>`
-  * `--cputune cachetune[0-9]*.cache[0-9]*.size`: `<cachetune><cache size=X/>`
-  * `--cputune cachetune[0-9]*.cache[0-9]*.unit`: `<cachetune><cache unit=X/>`
   * `--cputune cachetune[0-9]*.monitor[0-9]*.level`: `<cachetune><monitor level=X/>`
   * `--cputune cachetune[0-9]*.monitor[0-9]*.vcpus`: `<cachetune><monitor vcpus=X/>`
-  * `--cputune memorytune[0-9]*.vcpus`: `<memorytune vcpus=X>`
-  * `--cputune memorytune[0-9]*.node[0-9]*.id`: `<memorytune><node id=X/>`
-  * `--cputune memorytune[0-9]*.node[0-9]*.bandwidth`: `<memorytune><node bandwidth=X/>`
 
 * `--numatune`: ([libvirt numatune docs](https://libvirt.org/formatdomain.html#elementsNUMATuning))
   * `--numatune memory.placement=`: `<numatune><memory placement=X/>`
@@ -84,9 +75,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--clock timezone=X`: `<clock timezone=X>`
   * `--clock adjustment=X`: `<clock adjustment=X>`
   * `--clock basis=X`: `<clock basis=X>`
-  * `--clock timer[0-9]*.catchup.threshold=`: `<clock><timer><catchup threshold=X/>`
-  * `--clock timer[0-9]*.catchup.slew=`: `<clock><timer><catchup slew=X/>`
-  * `--clock timer[0-9]*.catchup.limit=`: `<clock><timer><catchup limit=X/>`
 
 * `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
   * `--disk model=X`: `<disk model=X>`
