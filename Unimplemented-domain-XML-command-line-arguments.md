@@ -122,7 +122,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk driver.rerror_policy=X`: `<disk><driver rerror_policy=X>`
   * `--disk driver.ioeventfd=X`: `<disk><driver ioeventfd=X>`
   * `--disk driver.event_idx=X`: `<disk><driver event_idx=X>`
-  * `--disk driver.iothread=X`: `<disk><driver iothread=X>`
   * `--disk driver.queues=X`: `<disk><driver queues=X>`
   * `--disk backenddomain.name=X`: `<disk><backenddomain name=X/>`
   * `--disk product=X`: `<disk><product>X`
@@ -145,7 +144,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--controller ports=`: `<controller ports=X/>`
   * `--controller vectors=`: `<controller vectors=X/>`
   * `--controller driver.cmd_per_lun=`: `<controller><driver cmd_per_lun=X/>`
-  * `--controller driver.iothread=`: `<controller><driver iothread=X/>`
   * `--controller driver.ioeventfd=`: `<controller><driver ioeventfd=X/>`
   * `--controller driver.max_sectors=`: `<controller><driver max_sectors=X/>`
   * `--controller model.name=`: `<controller><model name=X/>`
