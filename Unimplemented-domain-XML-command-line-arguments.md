@@ -1,4 +1,4 @@
-### Last synced with libvirt release: **5.7.0**
+### Last synced with libvirt release: **5.10.0**
 
 This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
 
@@ -72,6 +72,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--features smm.tseg=X`: `<smm><tseg>X`
   * `--features smm.tseg.unit=X`: `<smm><tseg unit=X>`
   * `--features nested-hv.state=X`: `<nested-hv state=X/>`
+  * `--features ccf-assist.state=X`: `<ccf-assist state=X/>`
 
 * `--clock`: ([libvirt clock docs](https://libvirt.org/formatdomain.html#elementsTime))
   * `--clock timezone=X`: `<clock timezone=X>`
@@ -169,7 +170,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `route[0-9]*.prefix=X`: `<route prefix=X/>`
 
 * `--hostdev`: ([libvirt hostdev docs](https://libvirt.org/formatdomain.html#elementsHostDev))
-  * `--hostdev display=`: `<hostdev display=X>`
+  * `--hostdev display=on|off`: `<hostdev display=X>`
+  * `--hostdev ramfb=on|off`: `<hostdev ramfb=X>`
   * `--hostdev managed=`: `<hostdev managed=X>`
   * `--hostdev mode=`: `<hostdev mode=X>`
   * `--hostdev model=`: `<hostdev model=X>`
@@ -249,6 +251,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--interface source.local.port=`: `<interface><local port=X/>`
   * `--interface source.reconnect.enabled=yes|no`: `<interface><source><reconnect enabled=X/>`
   * `--interface source.reconnect.timeout=X`: `<interface><source><reconnect timeout=X/>`
+  * `--interface target.managed=yes|no`: `<interface><target managed=X>`
   * `--interface tune.sndbuf=`: `<interface><tune><sndbuf>X`
   * `--interface vlan.trunk`: `<interface><vlan trunk=X/>`
   * `--interface vlan.tag[0-9]".id`: `<interface><vlan><tag id=X/>`
@@ -274,9 +277,13 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--graphics playback.compression=X`: `<graphics><playback compression=X/>`
 
 * `--video`: ([libvirt video docs](https://libvirt.org/formatdomain.html#elementsVideo))
+  * `--video driver.name=X`: `<video><driver name=X/>`
   * `--video driver.vgaconf=X`: `<video><driver vgaconf=X/>`
   * `--video model.acceleration.accel2d=on|off`: `<video><model><acceleration accel2d=X/>`
+  * `--video model.acceleration.rendernode=`: `<video><model><acceleration rendernode=X/>`
   * `--video model.primary=on|off`: `<video><model primary=X/>`
+  * `--video model.resolution.x=`: `<video><model><resolution x=>`
+  * `--video model.resolution.y=`: `<video><model><resolution y=>`
 
 * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
   * `--memballoon stats.period=X`: `<memballoon><stats period=X/>`
