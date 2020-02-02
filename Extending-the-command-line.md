@@ -100,7 +100,7 @@ A simple way which often works to test the sub option is with `virt-xml --build-
 
 If you run the test suite right now, you may see a new failure. This is because the test suite has some special tracking to ensure that every command line option is tested. You just added a new option and it isn't tested yet, so you will see failures (if you started with a fully passing test suite). We will fix that now.
 
-Open tests/clitest.py, and search for `--graphics`. You'll find multiple command line usages of --graphics being tested. Find the one with the most --graphics instances (typically the test called test-many-devices), pick one of the test lines and tack on your addition. For this to be accepted by libvirt you will need to know a valid value that is the XML property. Looking at the [libvirt formatdomain graphics](https://libvirt.org/formatdomain.html#elementsGraphics) docs, I see that zlib compression accepts 'auto', 'always', and 'never'. So I picked one:
+Open `tests/test_cli.py`, and search for `--graphics`. You'll find multiple command line usages of --graphics being tested. Find the one with the most --graphics instances (typically the test called test-many-devices), pick one of the test lines and tack on your addition. For this to be accepted by libvirt you will need to know a valid value that is the XML property. Looking at the [libvirt formatdomain graphics](https://libvirt.org/formatdomain.html#elementsGraphics) docs, I see that zlib compression accepts 'auto', 'always', and 'never'. So I picked one. Note, this diff is against older code so the test file name is different. The current name is `tests/test_cli.py`
 
 ```diff
 diff --git a/tests/clitest.py b/tests/clitest.py
@@ -125,6 +125,7 @@ After that, if you rerun the test suite, you are likely to see a different error
 ```
 
 After this, I see I new chunk in `git diff` output, and subsequent test runs are back to normal.
+This diff shows the old path, on new code the file name will be slightly different.
 
 ```diff
 diff --git a/tests/cli-test-xml/compare/virt-install-many-devices.xml b/tests/cli-test-xml/compare/v
