@@ -317,13 +317,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 * `--nvram`: ([libvirt nvram docs](https://libvirt.org/formatdomain.html#elementsNVRAM))
   * device address options
 
-* `--iommu`: ([libvirt iommu docs](https://libvirt.org/formatdomain.html#elementsIommu))
-  * `--iommu model=`: `<iommu model=X/>`
-  * `--iommu driver.intremap=on|off`: `<iommu><driver intremap=X/>`
-  * `--iommu driver.caching_mode=on|off`: `<iommu><driver caching_mode=X/>`
-  * `--iommu driver.eim=on|off`: `<iommu><driver eim=X/>`
-  * `--iommu driver.iotlb=on|off`: `<iommu><driver iotlb=X/>`
-
 * `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
   * `--shmem name`: `<shmem name=X>`
   * `--shmem size`: `<shmem><size>X`
@@ -345,6 +338,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--vsock`: ([libvirt vsock docs](https://libvirt.org/formatdomain.html#vsock)
   * `--smartcard`: ([libvirt smartcard docs](https://libvirt.org/formatdomain.html#elementsSmartcard))
   * `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
+  * `--iommu`: ([libvirt iommu docs](https://libvirt.org/formatdomain.html#elementsIommu))
   * `--sysinfo` ([libvirt sysinfo docs](https://libvirt.org/formatdomain.html#elementsSysinfo))
   * `--metadata` ([libvirt metadata docs](https://libvirt.org/formatdomain.html#elementsMetadata))
   * `--vcpus` ([libvirt vcpus docs](https://libvirt.org/formatdomain.html#elementsCPUAllocation))
