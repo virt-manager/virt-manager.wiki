@@ -12,7 +12,7 @@ You can see the complete upstream commit at: https://github.com/virt-manager/vir
 Glance through [CONTRIBUTING.md](https://github.com/virt-manager/virt-manager/blob/master/CONTRIBUTING.md) first, and then run the test suite with:
 
 ```sh
-./setup.py test
+pytest
 ```
 
 If you aren't running with latest libvirt, you may see test skips here or even failures. It is helpful to report test suite failures to the mailing list, but it's not required. For the sake of your patch, the main thing to check is that your changes do not cause any additional or different failures.
@@ -121,7 +121,7 @@ index 8fd7b752..775d72fb 100644
 After that, if you rerun the test suite, you are likely to see a different error: this is because the output from the tested command has now changed. You can tell the test suite to regenerate output with:
 
 ```sh
-./setup.py test --regenerate-output
+pytest --regenerate-output
 ```
 
 After this, I see I new chunk in `git diff` output, and subsequent test runs are back to normal.
