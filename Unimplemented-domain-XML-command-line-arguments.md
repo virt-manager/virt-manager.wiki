@@ -1,4 +1,4 @@
-### Last synced with libvirt release: **5.10.0**
+### Last synced with libvirt release: **6.6.0**
 
 This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
 
@@ -48,8 +48,24 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--cpu check`: `<cpu check=X>`
   * `--cpu model.fallback`: `<model fallback=X/>`
   * `--cpu model.vendor_id`: `<model vendor_id=X/>`
-  * `--cpu cell[0-9]*.memAccess`: `<cell memAccess=X>`
-  * `--cpu cell[0-9]*.discard`: `<cell discard=X>`
+  * `--cpu numa.cell[0-9]*.memAccess`: `<cell memAccess=X>`
+  * `--cpu numa.cell[0-9]*.discard`: `<cell discard=X>`
+  * `--cpu numa.cell[0-9]*.cache.level`: `<cell><cache level=X>`
+  * `--cpu numa.cell[0-9]*.cache.associativity`: `<cell><cache associativity=X>`
+  * `--cpu numa.cell[0-9]*.cache.policy`: `<cell><cache policy=X>`
+  * `--cpu numa.cell[0-9]*.cache.size.value`: `<cell><cache><size value=X>`
+  * `--cpu numa.cell[0-9]*.cache.size.unit`: `<cell><cache><size unit=X>`
+  * `--cpu numa.cell[0-9]*.cache.line.value`: `<cell><cache><size value=X>`
+  * `--cpu numa.cell[0-9]*.cache.line.unit`: `<cell><cache><size unit=X>`
+  * `--cpu numa.interconnects.latency[0-9]*.initiator`: `<numa><interconnects><latency initiator=X>`
+  * `--cpu numa.interconnects.latency[0-9]*.target`: `<numa><interconnects><latency target=X>`
+  * `--cpu numa.interconnects.latency[0-9]*.cache`: `<numa><interconnects><latency cache=X>`
+  * `--cpu numa.interconnects.latency[0-9]*.type`: `<numa><interconnects><latency type=X>`
+  * `--cpu numa.interconnects.latency[0-9]*.value`: `<numa><interconnects><latency value=X>`
+  * `--cpu numa.interconnects.latency[0-9]*.unit`: `<numa><interconnects><latency unit=X>`
+  * `--cpu numa.interconnects.bandwidth[0-9]*` with same latency subvalues
+  * `--cpu topology.dies=X`: `<topology dies=X>`
+  * `--cpu migrateable=on|off`: `<cpu migrateable=X>`
 
 * `--features`: ([libvirt features docs](https://libvirt.org/formatdomain.html#elementsFeatures))
   * `--features hyperv.vpindex.state=on|off`: `<hyperv><vpindex state=on|off/>`
@@ -73,6 +89,12 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--features smm.tseg.unit=X`: `<smm><tseg unit=X>`
   * `--features nested-hv.state=X`: `<nested-hv state=X/>`
   * `--features ccf-assist.state=X`: `<ccf-assist state=X/>`
+  * `--features xen.e820_host.state=X` `<xen><e820_host state=X>`
+  * `--features cfpc.value=X` `<cfpc value=X>`
+  * `--features sbbc.value=X` `<sbbc value=X>`
+  * `--features ibs.value=X` `<ibs value=X>`
+  * `--features xen.passthrough.mode=X` `<xen><passthrough mode=X>`
+  * `--features xen.passthrough.mode=X` `<xen><passthrough mode=X>`
 
 * `--clock`: ([libvirt clock docs](https://libvirt.org/formatdomain.html#elementsTime))
   * `--clock timezone=X`: `<clock timezone=X>`
@@ -100,6 +122,13 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk source.encryption.cipher.hash=X`: `<disk><source><encryption><cipher hash=X>`
   * `--disk source.encryption.ivgen.name=X`: `<disk><source><encryption><ivgen name=X>`
   * `--disk source.encryption.ivgen.hash=X`: `<disk><source><encryption><ivgen hash=X>`
+  * `--disk source.query=X`: `<disk><source query=X>`
+  * `--disk source.cookies.cookie[0-9]*.name=X`: `<disk><source><cookies><cookie name=X>`
+  * `--disk source.cookies.cookie[0-9]*.name=X`: `<disk><source><cookies><cookie name=X>`
+  * `--disk source.ssl.verify=X`: `<disk><source><ssl verify=yes|no>`
+  * `--disk source.slices.slice[0-9]*.type=X`: `<disk><source><slices><slice type=X>`
+  * `--disk source.slices.slice[0-9]*.offset=X`: `<disk><source><slices><slice offset=X>`
+  * `--disk source.slices.slice[0-9]*.size=X`: `<disk><source><slices><slice size=X>`
   * `--disk source.initiator.ign.name=X`: `<disk><source><initiator><iqn name=X>`
   * `--disk target.tray=`: `<disk><target tray=>`
   * `--disk iotune.total_bytes_sec=X`: `<disk><iotune><total_bytes_sec>X`
@@ -156,6 +185,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--controller target.index=`: `<controller><target index=X/>`
   * `--controller target.node=`: `<controller><target node=X/>`
   * `--controller target.port=`: `<controller><target port=X/>`
+  * `--controller target.hotplug=on|off`: `<controller><target hotplug=on|off>`
+  * `--controller maxEventChannels=`: <controller maxEventChannels=X>`
 
 
 * ip/route configuration: ([libvirt ip configuration docs](https://libvirt.org/formatdomain.html#ipconfig))
@@ -242,6 +273,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--interface guest.dev=X`: `<interface><guest dev=X/>`
   * `--interface rom.enabled=on|off`: `<interface><rom enabled=X/>`
   * `--interface script.path=`: `<interface><script path=X/>`
+  * `--interface downscript.path=`: `<interface><downscript path=X/>`
+  * `--interface mac.static=`: `<interface><mac static=X>`
   * `--interface source.address=`: `<interface><source address=X/>`
   * `--interface source.bridge=`: `<interface><source bridge=X/>`
   * `--interface source.dev=`: `<interface><source dev=X/>`
@@ -256,6 +289,9 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--interface vlan.trunk`: `<interface><vlan trunk=X/>`
   * `--interface vlan.tag[0-9]".id`: `<interface><vlan><tag id=X/>`
   * `--interface vlan.tag[0-9]".nativeMode`: `<interface><vlan><tag nativeMode=X/>`
+  * `--interface teaming.type=`: `<interface><teaming type=X>`
+  * `--interface teaming.persistent=`: `<interface><teaming persistent=X>`
+  * `--interface port.isolated=yes|no`: `<interface><port isolated=yes|no>`
 
 * `--input`: ([libvirt input docs](https://libvirt.org/formatdomain.html#elementsInput))
   * `--input model=X`: `<input model=X/>`
@@ -293,6 +329,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--memdev source.alignsize=X`: `<memory><source><alignsize>X`
   * `--memdev source.pmem=on|off`: `<memory><source><pmem/>`
   * `--memdev target.readonly=on|off`: `<memory><target><readonly/>`
+  * `--memdev uuid=X`: `<memory><uuid>X`
 
 
 ### New command line options
