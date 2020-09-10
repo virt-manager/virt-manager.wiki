@@ -159,17 +159,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk product=X`: `<disk><product>X`
   * `--disk vendor=X`: `<disk><vendor>X`
 
-* `--filesystem`: ([libvirt filesystem docs](https://libvirt.org/formatdomain.html#elementsFilesystems))
-  * `--filesystem driver.iommu=on|off`: `<filesystem><driver iommu=on|off>`
-  * `--filesystem driver.ats=on|off`: `<filesystem><driver ats=on|off>`
-  * `--filesystem driver.name=X`: `<filesystem><driver name=X>`
-  * `--filesystem driver.type=X`: `<filesystem><driver type=X>`
-  * `--filesystem driver.wrpolicy=X`: `<filesystem><driver wrpolicy=X>`
-  * `--filesystem readonly=on|off`: `<filesystem><readonly/>`
-  * `--filesystem source.usage=X`: `<filesystem><source usage=X>`
-  * `--filesystem space_soft_limit=X`: `<filesystem><space_soft_limit>X`
-  * `--filesystem space_hard_limit=X`: `<filesystem><space_hard_limit>X`
-  * `--filesystem model=X`: `<filesystem model=X>`
 
 * `--controller`: ([libvirt controller docs](https://libvirt.org/formatdomain.html#elementsControllers))
   * `--controller master.startport=X`: `<controller><master startport=X/>`
@@ -372,6 +361,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--watchdog`: ([libvirt watchdog docs](https://libvirt.org/formatdomain.html#elementsWatchdog))
   * `--panic`: ([libvirt panic docs](https://libvirt.org/formatdomain.html#elementsPanic))
   * `--tpm`: ([libvirt tpm docs](https://libvirt.org/formatdomain.html#elementsTpm))
+  * `--filesystem`: ([libvirt filesystem docs](https://libvirt.org/formatdomain.html#elementsFilesystems))
   * `--vsock`: ([libvirt vsock docs](https://libvirt.org/formatdomain.html#vsock)
   * `--smartcard`: ([libvirt smartcard docs](https://libvirt.org/formatdomain.html#elementsSmartcard))
   * `--rng`: ([libvirt rng docs](https://libvirt.org/formatdomain.html#elementsRng))
