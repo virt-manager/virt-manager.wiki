@@ -168,14 +168,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--controller driver.ioeventfd=`: `<controller><driver ioeventfd=X/>`
   * `--controller driver.max_sectors=`: `<controller><driver max_sectors=X/>`
   * `--controller model.name=`: `<controller><model name=X/>`
-  * `--controller target.busNr=`: `<controller><target busNr=X/>`
-  * `--controller target.chassis=`: `<controller><target chassis=X/>`
-  * `--controller target.chassisNr=`: `<controller><target chassisNr=X/>`
-  * `--controller target.index=`: `<controller><target index=X/>`
-  * `--controller target.node=`: `<controller><target node=X/>`
-  * `--controller target.port=`: `<controller><target port=X/>`
-  * `--controller target.hotplug=on|off`: `<controller><target hotplug=on|off>`
-  * `--controller maxEventChannels=`: <controller maxEventChannels=X>`
+  * `--controller maxEventChannels=`: `<controller maxEventChannels=X>`
 
 
 * ip/route configuration: ([libvirt ip configuration docs](https://libvirt.org/formatdomain.html#ipconfig))
