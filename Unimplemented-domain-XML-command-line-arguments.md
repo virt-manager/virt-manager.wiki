@@ -1,4 +1,4 @@
-### Last synced with libvirt release: **6.6.0**
+### Last synced with libvirt release: **7.0.0**
 
 This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
 
@@ -89,12 +89,13 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--features smm.tseg.unit=X`: `<smm><tseg unit=X>`
   * `--features nested-hv.state=X`: `<nested-hv state=X/>`
   * `--features ccf-assist.state=X`: `<ccf-assist state=X/>`
-  * `--features xen.e820_host.state=X` `<xen><e820_host state=X>`
-  * `--features cfpc.value=X` `<cfpc value=X>`
-  * `--features sbbc.value=X` `<sbbc value=X>`
-  * `--features ibs.value=X` `<ibs value=X>`
-  * `--features xen.passthrough.mode=X` `<xen><passthrough mode=X>`
-  * `--features xen.passthrough.mode=X` `<xen><passthrough mode=X>`
+  * `--features xen.e820_host.state=X`: `<xen><e820_host state=X>`
+  * `--features cfpc.value=X`: `<cfpc value=X>`
+  * `--features sbbc.value=X`: `<sbbc value=X>`
+  * `--features ibs.value=X`: `<ibs value=X>`
+  * `--features xen.passthrough.mode=X`: `<xen><passthrough mode=X>`
+  * `--features xen.passthrough.mode=X`: `<xen><passthrough mode=X>`
+  * `--features kvm.poll-control.state=X`: `<kvm><poll-control state=X>`
 
 * `--clock`: ([libvirt clock docs](https://libvirt.org/formatdomain.html#elementsTime))
   * `--clock timezone=X`: `<clock timezone=X>`
@@ -130,6 +131,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk source.slices.slice[0-9]*.offset=X`: `<disk><source><slices><slice offset=X>`
   * `--disk source.slices.slice[0-9]*.size=X`: `<disk><source><slices><slice size=X>`
   * `--disk source.initiator.ign.name=X`: `<disk><source><initiator><iqn name=X>`
+  * `--disk source.identity.user=X`: `<disk><source><identity user=X>`
+  * `--disk source.identity.group=X`: `<disk><source><identity group=X>`
   * `--disk target.tray=`: `<disk><target tray=>`
   * `--disk iotune.total_bytes_sec=X`: `<disk><iotune><total_bytes_sec>X`
   * `--disk iotune.read_bytes_sec=X`: `<disk><iotune><read_bytes_sec>X`
@@ -155,6 +158,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk driver.ioeventfd=X`: `<disk><driver ioeventfd=X>`
   * `--disk driver.event_idx=X`: `<disk><driver event_idx=X>`
   * `--disk driver.queues=X`: `<disk><driver queues=X>`
+  * `--disk driver.metadata_cache.max_size=X`: `<disk><driver><metadata_cache><max_size>X`
   * `--disk backenddomain.name=X`: `<disk><backenddomain name=X/>`
   * `--disk product=X`: `<disk><product>X`
   * `--disk vendor=X`: `<disk><vendor>X`
@@ -212,8 +216,13 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--hostdev source.address.uuid=X`: `<hostdev><source><address uuid=X/>`
   * `--hostdev source.host.name=X`: `<hostdev><source><host name=X/>`
   * `--hostdev source.host.port=X`: `<hostdev><source><host port=X/>`
+  * `--hostdev source.auth.username=X`: `<hostdev><source><auth username=X>`
+  * `--hostdev source.auth.secret.type=X`: `<hostdev><source><auth><secret type=X>`
+  * `--hostdev source.auth.secret.usage=X`: `<hostdev><source><auth><secret usage=X>`
+  * `--hostdev source.initiator.iqn.name=X`: `<hostdev><source><initiator><iqn name=X>`
   * `--hostdev source.product.id=X`: `<hostdev><source><product id=X/>`
   * `--hostdev source.vendor.id=X`: `<hostdev><source><vendor id=X/>`
+  * `--hostdev source.writeFiltering=yes|no`: `<hostdev><source writeFiltering=yes|no>`
   * ip configuration options. for both <hostdev> and <hostdev><source> possibly
 
 * `--interface`/`--network`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
@@ -305,6 +314,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 
 * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
   * `--memballoon stats.period=X`: `<memballoon><stats period=X/>`
+  * `--memballoon freePageReporting=on|off`: `<memballoon freePageReporting=on|off>`
 
 * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
   * `--memdev discard=on|off`: `<memory discard=X>`
@@ -338,11 +348,18 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 
 * `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
   * `--shmem name`: `<shmem name=X>`
+  * `--shmem role`: `<shmem role=X>`
   * `--shmem size`: `<shmem><size>X`
   * `--shmem model.type`: `<shmem><model type=X>`
   * `--shmem msi.ioeventfd=on|off`: `<shmem><msi ioeventfd=X/>`
   * `--shmem msi.vectors`: `<shmem><msi vectors=X/>`
   * `--shmem server.path`: `<shmem><server path=X/>`
+
+* `--audio`: ([libvirt audio docs](https://libvirt.org/formatdomain.html#audio-devices))
+  * `--audio type=X`: `<audio type=X>`
+  * `--audio id=X`: `<audio id=X>`
+  * `--audio input.dev=X`: `<audio><input dev=X>`
+  * `--audio output.dev=X`: `<audio><output dev=X>`
 
 ### Command line options that are up to date
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
