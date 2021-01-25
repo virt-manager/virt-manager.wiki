@@ -312,10 +312,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--video model.resolution.x=`: `<video><model><resolution x=>`
   * `--video model.resolution.y=`: `<video><model><resolution y=>`
 
-* `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
-  * `--memballoon stats.period=X`: `<memballoon><stats period=X/>`
-  * `--memballoon freePageReporting=on|off`: `<memballoon freePageReporting=on|off>`
-
 * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
   * `--memdev discard=on|off`: `<memory discard=X>`
   * `--memdev source.alignsize=X`: `<memory><source><alignsize>X`
@@ -383,6 +379,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--iothreads`: ([libvirt iothread docs](https://libvirt.org/formatdomain.html#elementsIOThreadsAllocation))
   * `--blkiotune`: ([libvirt blkiotune docs](https://libvirt.org/formatdomain.html#elementsBlockTuning))
   * `--keywrap`: ([libvirt keywrap docs](https://libvirt.org/formatdomain.html#keywrap)]
+  * `--memballoon`: ([libvirt memballoon docs](https://libvirt.org/formatdomain.html#elementsMemBalloon))
   * `--launchsecurity`: ([libvirt launchSecurity docs](https://libvirt.org/formatdomain.html#sev))
   * char devices: (--channel, --serial, --parallel, --console, --rng, --redirdev, --smartcard): ([libvirt char docs](https://libvirt.org/formatdomain.html#elementsConsole)
   * shared device virtio options ([libvirt virtio options docs](https://libvirt.org/formatdomain.html#elementsVirtio))
