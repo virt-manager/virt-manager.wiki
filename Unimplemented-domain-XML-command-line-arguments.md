@@ -15,9 +15,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--boot initgroup`: `<os><initgroup>`
 
 * `--cputune` ([libvirt cputune docs](https://libvirt.org/formatdomain.html#elementsCPUTuning))
-  * `--cputune emulatorpin.cpuset`: `<emulatorpin cpuset=X/>`
-  * `--cputune iothreadpin[0-9]*.iothread`: `<iothreadpin iothread=X/>`
-  * `--cputune iothreadpin[0-9]*.cpuset`: `<iothreadpin cpuset=X/>`
   * `--cputune shares`: `<shares>X</shares>`
   * `--cputune quota`: `<quota>X</quota>`
   * `--cputune global_period`: `<global_period>X</global_period>`
@@ -94,8 +91,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--features sbbc.value=X`: `<sbbc value=X>`
   * `--features ibs.value=X`: `<ibs value=X>`
   * `--features xen.passthrough.mode=X`: `<xen><passthrough mode=X>`
-  * `--features xen.passthrough.mode=X`: `<xen><passthrough mode=X>`
-  * `--features kvm.poll-control.state=X`: `<kvm><poll-control state=X>`
 
 * `--clock`: ([libvirt clock docs](https://libvirt.org/formatdomain.html#elementsTime))
   * `--clock timezone=X`: `<clock timezone=X>`
@@ -157,7 +152,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk driver.rerror_policy=X`: `<disk><driver rerror_policy=X>`
   * `--disk driver.ioeventfd=X`: `<disk><driver ioeventfd=X>`
   * `--disk driver.event_idx=X`: `<disk><driver event_idx=X>`
-  * `--disk driver.queues=X`: `<disk><driver queues=X>`
   * `--disk driver.metadata_cache.max_size=X`: `<disk><driver><metadata_cache><max_size>X`
   * `--disk backenddomain.name=X`: `<disk><backenddomain name=X/>`
   * `--disk product=X`: `<disk><product>X`
@@ -312,13 +306,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--video model.resolution.x=`: `<video><model><resolution x=>`
   * `--video model.resolution.y=`: `<video><model><resolution y=>`
 
-* `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
-  * `--memdev discard=on|off`: `<memory discard=X>`
-  * `--memdev source.alignsize=X`: `<memory><source><alignsize>X`
-  * `--memdev source.pmem=on|off`: `<memory><source><pmem/>`
-  * `--memdev target.readonly=on|off`: `<memory><target><readonly/>`
-  * `--memdev uuid=X`: `<memory><uuid>X`
-
 
 ### New command line options
 
@@ -342,15 +329,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 * `--nvram`: ([libvirt nvram docs](https://libvirt.org/formatdomain.html#elementsNVRAM))
   * device address options
 
-* `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
-  * `--shmem name`: `<shmem name=X>`
-  * `--shmem role`: `<shmem role=X>`
-  * `--shmem size`: `<shmem><size>X`
-  * `--shmem model.type`: `<shmem><model type=X>`
-  * `--shmem msi.ioeventfd=on|off`: `<shmem><msi ioeventfd=X/>`
-  * `--shmem msi.vectors`: `<shmem><msi vectors=X/>`
-  * `--shmem server.path`: `<shmem><server path=X/>`
-
 * `--audio`: ([libvirt audio docs](https://libvirt.org/formatdomain.html#audio-devices))
   * `--audio type=X`: `<audio type=X>`
   * `--audio id=X`: `<audio id=X>`
@@ -358,6 +336,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--audio output.dev=X`: `<audio><output dev=X>`
 
 ### Command line options that are up to date
+  * `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
+  * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
   * `--memtune`: ([libvirt memtune docs](https://libvirt.org/formatdomain.html#elementsMemoryTuning))
   * `--resource`: ([libvirt resource docs](https://libvirt.org/formatdomain.html#resPartition))
