@@ -278,10 +278,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--interface teaming.persistent=`: `<interface><teaming persistent=X>`
   * `--interface port.isolated=yes|no`: `<interface><port isolated=yes|no>`
 
-* `--input`: ([libvirt input docs](https://libvirt.org/formatdomain.html#elementsInput))
-  * `--input model=X`: `<input model=X/>`
-  * `--input source.evdev=X`: `<input><source evdev=X/>`
-
 * `--graphics`: ([libvirt graphics docs](https://libvirt.org/formatdomain.html#elementsGraphics))
   * `--graphics autoport=on|off`: `<graphics autoport=X>`
   * `--graphics connected=X`: `<graphics connected=X>`
@@ -336,6 +332,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--audio output.dev=X`: `<audio><output dev=X>`
 
 ### Command line options that are up to date
+  * `--input`: ([libvirt input docs](https://libvirt.org/formatdomain.html#elementsInput))
   * `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
   * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
   * `--events`: ([libvirt events docs](https://libvirt.org/formatdomain.html#elementsEvents))
