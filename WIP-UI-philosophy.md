@@ -1,1 +1,0 @@
-This has been moved to virt-manager.git: https://github.com/virt-manager/virt-manager/blob/master/DESIGN.md
