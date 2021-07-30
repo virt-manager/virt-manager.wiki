@@ -1,4 +1,4 @@
-### Last synced with libvirt release: **7.0.0**
+### Last synced with libvirt release: **7.6.0**
 
 This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
 
@@ -94,6 +94,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk source.host[0-9]*.
   * `--disk source.snapshot.name=X`: `<source><snapshot name=X/>`
   * `--disk source.config.file=X`: `<source><config file=X/>`
+  * `--disk source.reconnect.enabled=yes|no`: `<source><reconnect enabled=X/>
+  * `--disk source.reconnect.timeout=int`: `<source><reconnect timeout=X/>`
   * `--disk auth.username=X`: `<disk><auth username=X>`
   * `--disk source.auth.secret.type=X`: `<disk><source><auth><secret type=X>`
   * `--disk source.auth.secret.usage=X`: `<disk><source><auth><secret usage=X>`
@@ -207,6 +209,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--hostdev source.product.id=X`: `<hostdev><source><product id=X/>`
   * `--hostdev source.vendor.id=X`: `<hostdev><source><vendor id=X/>`
   * `--hostdev source.writeFiltering=yes|no`: `<hostdev><source writeFiltering=yes|no>`
+  * `--hostdev teaming.type=`: `<hostdev><teaming type=X>`
+  * `--hostdev teaming.persistent=`: `<hostdev><teaming persistent=X>`
   * ip configuration options. for both <hostdev> and <hostdev><source> possibly
 
 * `--interface`/`--network`: ([libvirt interface docs](https://libvirt.org/formatdomain.html#elementsNICS))
@@ -267,6 +271,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--interface teaming.type=`: `<interface><teaming type=X>`
   * `--interface teaming.persistent=`: `<interface><teaming persistent=X>`
   * `--interface port.isolated=yes|no`: `<interface><port isolated=yes|no>`
+  * `--interface acpi.index=4`: `<interface><acpi index=X/>`
 
 * `--graphics`: ([libvirt graphics docs](https://libvirt.org/formatdomain.html#elementsGraphics))
   * `--graphics autoport=on|off`: `<graphics autoport=X>`
@@ -282,6 +287,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--graphics channel[0-9]*.mode=X`: `<graphics><channel mode=X/>`
   * `--graphics jpeg.compression=X`: `<graphics><jpeg compression=X/>`
   * `--graphics playback.compression=X`: `<graphics><playback compression=X/>`
+  * `--graphics powerControl=yes|no`: `<graphics powerControl=X/>`
+  * `--graphics audio.id=7`: `<graphics><audio id=X/>`
 
 * `--video`: ([libvirt video docs](https://libvirt.org/formatdomain.html#elementsVideo))
   * `--video driver.name=X`: `<video><driver name=X/>`
@@ -318,8 +325,31 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 * `--audio`: ([libvirt audio docs](https://libvirt.org/formatdomain.html#audio-devices))
   * `--audio type=X`: `<audio type=X>`
   * `--audio id=X`: `<audio id=X>`
+  * `--audio timerPeriod=int`: `<audio timerPeriod=X/>`
+  * `--audio tryMMap=yes|no`: `<audio tryMMap=X/>`
+  * `--audio exclusive=yes|no`: `<audio exclusive=X/>`
+  * `--audio dspPolicy=str`: `<audio dspPolicy=X/>`
+  * `--audio serverName=str`: `<audio serverName=X/>`
+  * `--audio driver=str`: `<audio driver=X/>`
+  * `--audio path=str`: `<audio path=X/>`
   * `--audio input.dev=X`: `<audio><input dev=X>`
-  * `--audio output.dev=X`: `<audio><output dev=X>`
+  * `--audio input.bufferCount=int`: `<audio><input bufferCount=X>`
+  * `--audio input.serverName=str`: `<audio><input serverName=X>`
+  * `--audio input.clientName=str`: `<audio><input clientName=X>`
+  * `--audio input.connectPorts=str`: `<audio><input connectPorts=X>`
+  * `--audio input.tryPoll=str`: `<audio><input tryPoll=X>`
+  * `--audio input.exactName=str`: `<audio><input exactName=X>`
+  * `--audio input.name=str`: `<audio><input name=X>`
+  * `--audio input.streamName=str`: `<audio><input streamName=X>`
+  * `--audio input.latency=int`: `<audio><input latency=X>`
+  * `--audio input.mixingEngine=str`: `<audio><input mixingEngine=X>`
+  * `--audio input.fixedSettings=str`: `<audio><input fixedSettings=X>`
+  * `--audio input.voices=int`: `<audio><input voices=X>`
+  * `--audio input.bufferLength=int`: `<audio><input bufferLength=X>`
+  * `--audio input.settings.frequency=int`: `<audio><input><settings frequency=X>`
+  * `--audio input.settings.channels=int`: `<audio><input><settings channels=X>`
+  * `--audio input.settings.format=str`: `<audio><input><settings format=X>`
+  * All `--audio input.X` properties are possible with `--audio output.X` as well
 
 ### Command line options that are up to date
   * `--boot` ([libvirt boot/os docs](https://libvirt.org/formatdomain.html#elementsOS))
