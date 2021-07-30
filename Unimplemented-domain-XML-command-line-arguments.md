@@ -4,16 +4,6 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 
 ### Extensions to existing command line options
 
-* `--boot` ([libvirt boot docs](https://libvirt.org/formatdomain.html#elementsOS))
-  * `--boot bootloader_args`: `<domain><bootloader_args>X`
-  * `--boot acpi.table`: `<os><acpi><table>X`
-  * `--boot acpi.table.type`: `<os><acpi><table type=X>`
-  * `--boot initenv[0-9]*.name=X`: `<os><initenv name=X>`
-  * `--boot initenv[0-9]*=X`: `<os><initenv>X`
-  * `--boot initdir`: `<os><initdir>`
-  * `--boot inituser`: `<os><inituser>`
-  * `--boot initgroup`: `<os><initgroup>`
-
 * `--cputune` ([libvirt cputune docs](https://libvirt.org/formatdomain.html#elementsCPUTuning))
   * `--cputune shares`: `<shares>X</shares>`
   * `--cputune quota`: `<quota>X</quota>`
@@ -332,6 +322,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--audio output.dev=X`: `<audio><output dev=X>`
 
 ### Command line options that are up to date
+  * `--boot` ([libvirt boot/os docs](https://libvirt.org/formatdomain.html#elementsOS))
   * `--input`: ([libvirt input docs](https://libvirt.org/formatdomain.html#elementsInput))
   * `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
   * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
