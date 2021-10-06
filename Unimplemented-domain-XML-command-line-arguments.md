@@ -1,58 +1,14 @@
-### Last synced with libvirt release: **7.6.0**
+### Last synced with libvirt release: **7.8.0**
 
 This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
 
 ### Extensions to existing command line options
-
-* `--cputune` ([libvirt cputune docs](https://libvirt.org/formatdomain.html#elementsCPUTuning))
-  * `--cputune shares`: `<shares>X</shares>`
-  * `--cputune quota`: `<quota>X</quota>`
-  * `--cputune global_period`: `<global_period>X</global_period>`
-  * `--cputune global_quota`: `<global_quota>X</global_quota>`
-  * `--cputune emulator_period`: `<emulator_period>X</emulator_period>`
-  * `--cputune emulator_quota`: `<emulator_quota>X</emulator_quota>`
-  * `--cputune iothread_period`: `<iothread_period>X</iothread_period>`
-  * `--cputune iothread_quota`: `<iothread_quota>X</iothread_quota>`
-  * `--cputune vcpusched[0-9]*.vcpus`: `<vcpusched vcpus=X/>`
-  * `--cputune vcpusched[0-9]*.scheduler`: `<vcpusched scheduler=X/>`
-  * `--cputune vcpusched[0-9]*.priority`: `<vcpusched priority=X/>`
-  * `--cputune iothreadsched[0-9]*.iothreads`: `<iothreadsched iothreads=X/>`
-  * `--cputune iothreadsched[0-9]*.scheduler`: `<iothreadsched scheduler=X/>`
-  * `--cputune iothreadsched[0-9]*.priority`: `<iothreadsched scheduler=X/>`
-  * `--cputune emulatorsched.iothreads`: `<emulatorsched iothreads=X/>`
-  * `--cputune emulatorsched.scheduler`: `<emulatorsched scheduler=X/>`
-  * `--cputune emulatorsched.priority`: `<emulatorsched priority=X/>`
-  * `--cputune cachetune[0-9]*.monitor[0-9]*.level`: `<cachetune><monitor level=X/>`
-  * `--cputune cachetune[0-9]*.monitor[0-9]*.vcpus`: `<cachetune><monitor vcpus=X/>`
 
 * `--numatune`: ([libvirt numatune docs](https://libvirt.org/formatdomain.html#elementsNUMATuning))
   * `--numatune memory.placement=`: `<numatune><memory placement=X/>`
   * `--numatune memnode[0-9]*.cellid=`: `<numatune><memnode cellid=X/>`
   * `--numatune memnode[0-9]*.mode=`: `<numatune><memnode mode=X/>`
   * `--numatune memnode[0-9]*.nodeset=`: `<numatune><memnode nodeset=X/>`
-
-* `--cpu`: ([libvirt cpu docs](https://libvirt.org/formatdomain.html#elementsCPU))
-  * `--cpu check`: `<cpu check=X>`
-  * `--cpu model.fallback`: `<model fallback=X/>`
-  * `--cpu model.vendor_id`: `<model vendor_id=X/>`
-  * `--cpu numa.cell[0-9]*.memAccess`: `<cell memAccess=X>`
-  * `--cpu numa.cell[0-9]*.discard`: `<cell discard=X>`
-  * `--cpu numa.cell[0-9]*.cache.level`: `<cell><cache level=X>`
-  * `--cpu numa.cell[0-9]*.cache.associativity`: `<cell><cache associativity=X>`
-  * `--cpu numa.cell[0-9]*.cache.policy`: `<cell><cache policy=X>`
-  * `--cpu numa.cell[0-9]*.cache.size.value`: `<cell><cache><size value=X>`
-  * `--cpu numa.cell[0-9]*.cache.size.unit`: `<cell><cache><size unit=X>`
-  * `--cpu numa.cell[0-9]*.cache.line.value`: `<cell><cache><size value=X>`
-  * `--cpu numa.cell[0-9]*.cache.line.unit`: `<cell><cache><size unit=X>`
-  * `--cpu numa.interconnects.latency[0-9]*.initiator`: `<numa><interconnects><latency initiator=X>`
-  * `--cpu numa.interconnects.latency[0-9]*.target`: `<numa><interconnects><latency target=X>`
-  * `--cpu numa.interconnects.latency[0-9]*.cache`: `<numa><interconnects><latency cache=X>`
-  * `--cpu numa.interconnects.latency[0-9]*.type`: `<numa><interconnects><latency type=X>`
-  * `--cpu numa.interconnects.latency[0-9]*.value`: `<numa><interconnects><latency value=X>`
-  * `--cpu numa.interconnects.latency[0-9]*.unit`: `<numa><interconnects><latency unit=X>`
-  * `--cpu numa.interconnects.bandwidth[0-9]*` with same latency subvalues
-  * `--cpu topology.dies=X`: `<topology dies=X>`
-  * `--cpu migrateable=on|off`: `<cpu migrateable=X>`
 
 * `--features`: ([libvirt features docs](https://libvirt.org/formatdomain.html#elementsFeatures))
   * `--features hyperv.vpindex.state=on|off`: `<hyperv><vpindex state=on|off/>`
@@ -145,6 +101,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--disk driver.ioeventfd=X`: `<disk><driver ioeventfd=X>`
   * `--disk driver.event_idx=X`: `<disk><driver event_idx=X>`
   * `--disk driver.metadata_cache.max_size=X`: `<disk><driver><metadata_cache><max_size>X`
+  * `--disk driver.queue_size=X`: `<disk><driver queue_size=X/>`
   * `--disk backenddomain.name=X`: `<disk><backenddomain name=X/>`
   * `--disk product=X`: `<disk><product>X`
   * `--disk vendor=X`: `<disk><vendor>X`
@@ -353,6 +310,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 
 ### Command line options that are up to date
   * `--boot` ([libvirt boot/os docs](https://libvirt.org/formatdomain.html#elementsOS))
+  * `--cpu`: ([libvirt cpu docs](https://libvirt.org/formatdomain.html#elementsCPU))
+  * `--cputune` ([libvirt cputune docs](https://libvirt.org/formatdomain.html#elementsCPUTuning))
   * `--input`: ([libvirt input docs](https://libvirt.org/formatdomain.html#elementsInput))
   * `--shmem`: ([libvirt shmem docs](https://libvirt.org/formatdomain.html#elementsShmem))
   * `--memdev`: ([libvirt memory device docs](https://libvirt.org/formatdomain.html#elementsMemory))
