@@ -1,4 +1,4 @@
-### Last synced with libvirt release: **7.8.0**
+### Last synced with libvirt release: **8.0.0**
 
 This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
 
@@ -22,6 +22,7 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--features hyperv.evmcs.state=on|off`: `<hyperv><evmcs state=on|off/>`
   * `--features hyperv.stimer.state=on|off`: `<hyperv><stimer state=on|off/>`
   * `--features hyperv.stimer.direct.state=on|off`: `<hyperv><stimer><direct state=on|off/>`
+  * `--features hyperv.mode=XXX`: `<hyperv mode=XXX>`
   * `--features msrs.unknown=X`: `<msrs unknown=X/>`
   * `--features ioapic.driver=X`: `<ioapic driver=X/>`
   * `--features htm.state=X`: `<htm state=X/>`
@@ -36,7 +37,11 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--features cfpc.value=X`: `<cfpc value=X>`
   * `--features sbbc.value=X`: `<sbbc value=X>`
   * `--features ibs.value=X`: `<ibs value=X>`
+  * `--features tcg.tb-cache=X`: `<tcg><tb-cache>X</tb-cache>`
   * `--features xen.passthrough.mode=X`: `<xen><passthrough mode=X>`
+  * `--features kvm.pv-ipi.state=on|off`: `<kvm><pv-ipi state='on|off'>`
+  * `--features kvm.dirty-ring.state=on|off`: `<kvm><dirty-ring state='on|off'>`
+  * `--features kvm.dirty-ring.size=XXX`: `<kvm><dirty-ring size='XXX'>`
 
 * `--clock`: ([libvirt clock docs](https://libvirt.org/formatdomain.html#elementsTime))
   * `--clock timezone=X`: `<clock timezone=X>`
