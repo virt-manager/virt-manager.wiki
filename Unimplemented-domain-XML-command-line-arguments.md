@@ -1,4 +1,4 @@
-### Last synced with libvirt release: **8.0.0**
+### Last synced with libvirt release: **8.4.0**
 
 This is a list of libvirt `<domain>` XML configuration knobs that are not yet exposed on the virt-install/virt-xml command line. Implementing any of these options is a good introductory task for getting involved in the virt-manager project. See the [wiki home page](https://github.com/virt-manager/virt-manager/wiki) for a link to a patch tutorial for implementing one of these options.
 
@@ -51,8 +51,9 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
 * `--disk`: ([libvirt disk docs](https://libvirt.org/formatdomain.html#elementsDisks))
   * `--disk model=X`: `<disk model=X>`
   * `--disk source.tls=on|off`: `<source tls=yes|no>`
+  * `--disk source.tlsHostname=X`: `<source tlsHostname=X>`
   * `--disk source.mode=X`: `<source mode=X>`
-  * `--disk source.host[0-9]*.
+  * `--disk source.host[0-9]*.`
   * `--disk source.snapshot.name=X`: `<source><snapshot name=X/>`
   * `--disk source.config.file=X`: `<source><config file=X/>`
   * `--disk source.reconnect.enabled=yes|no`: `<source><reconnect enabled=X/>
@@ -208,7 +209,8 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--interface driver.guest.tso4=X`: `<interface><driver><guest tso4=X/>`
   * `--interface driver.guest.tso6=X`: `<interface><driver><guest tso6=X/>`
   * `--interface driver.guest.ecn=X`: `<interface><driver><guest ecn=X/>`
-  * `--interface driver.guest.ufo=X`: `<interface><driver><guest ufo=X/>`
+  * `--interface driver.rss=on|off`: `<interface><driver rss=on|off/>`
+  * `--interface driver.rss_hash_report=on|off`: `<interface><driver rss_hash_report=on|off>`
   * `--interface filterref.parameter[0-9]*.name=X`: <interface><filterref><parameter name=X/>`
   * `--interface filterref.parameter[0-9]*.value=X`: <interface><filterref><parameter value=X/>`
   * `--interface guest.dev=X`: `<interface><guest dev=X/>`
@@ -250,7 +252,9 @@ This is a list of libvirt `<domain>` XML configuration knobs that are not yet ex
   * `--graphics jpeg.compression=X`: `<graphics><jpeg compression=X/>`
   * `--graphics playback.compression=X`: `<graphics><playback compression=X/>`
   * `--graphics powerControl=yes|no`: `<graphics powerControl=X/>`
-  * `--graphics audio.id=7`: `<graphics><audio id=X/>`
+  * `--graphics address=7`: `<graphics address=X`
+  * `--graphics p2p=yes|no`: `<graphics p2p=yes|no`
+
 
 * `--video`: ([libvirt video docs](https://libvirt.org/formatdomain.html#elementsVideo))
   * `--video driver.name=X`: `<video><driver name=X/>`
