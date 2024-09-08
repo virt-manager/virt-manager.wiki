@@ -25,13 +25,13 @@ To help determine the true source of the problem, please try the following debug
     * If your VM is using VNC, file an issue against `gtk-vnc`.
     * Otherwise continue to the next debugging steps to narrow it down more
 
-* Try to reproduce after switching from QXL to VGA
-  * In virt-manager VM details, select 'Video QXL', change to 'VGA', click Apply, fully power off the VM, then start it.
+* Try to reproduce after switching from `QXL` to `VGA`
+  * In virt-manager VM details, select `Video QXL`, change `Model` to `VGA`, click Apply, fully power off the VM, then start it.
   * If you can't reproduce the problem, it could be in a number of places, but file an issue against `spice` for further triage.
   * If you can still reproduce the problem, file a bug against virt-manager.
-  * If you're problem affects a specific non-QXL video model like 'Virtio', file an issue against qemu.
+  * If your problem affects a specific non-`QXL` video model like `Virtio`, file an issue against qemu.
 
 * Try to reproduce after switching from Spice to VNC
-  * In virt-manager VM details, select 'Display Spice', change to 'VNC server', click Apply, fully power off the VM, then start it.
+  * In virt-manager VM details, select `Display Spice`, change `Type` to `VNC server`, click Apply, fully power off the VM, then start it.
   * If you can't reproduce the problem, file an issue against `spice` for further triage.
   * If you can still reproduce the problem, file a bug against virt-manager.
